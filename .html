@@ -1,0 +1,1698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>D&amp;A Healthcare (Dheeraj &amp; Ansh Healthcare) — Home Care, Female Physio, Zero-Wait Doctors &amp; Portable Diagnostics</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            tealbrand: {
+              50: '#F0F9F9',
+              100: '#D9F0F2',
+              200: '#B2DFE3',
+              600: '#0F6B73',
+              700: '#0B535A',
+              800: '#083E43',
+              900: '#052A2E'
+            },
+            coral: {
+              50: '#FDF4F2',
+              100: '#FAE4DF',
+              500: '#D96B52',
+              600: '#C2553D',
+              700: '#A3422D'
+            },
+            warmbg: '#FAFBF9'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', system-ui, sans-serif; background-color: #FAFBF9; color: #1E293B; }
+    body.senior-mode { font-size: 118%; }
+    body.senior-mode p, body.senior-mode li, body.senior-mode button, body.senior-mode input, body.senior-mode select, body.senior-mode td, body.senior-mode th {
+      font-size: 1.06rem !important;
+      line-height: 1.65 !important;
+    }
+    body.senior-mode h1 { font-size: 2.7rem !important; line-height: 1.18 !important; }
+    body.senior-mode h2 { font-size: 2.1rem !important; }
+    .soft-card {
+      background: #FFFFFF;
+      border: 1px solid #E6EFEF;
+      box-shadow: 0 4px 20px rgba(15, 107, 115, 0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .soft-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(15, 107, 115, 0.1);
+      border-color: #B2DFE3;
+    }
+    .pulse-dot { animation: pulseRing 2s infinite; }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+      70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+    .page-view { display: none; animation: fadeIn 0.22s ease; }
+    .page-view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .nav-pill.active-nav { color: #0F6B73; background-color: #F0F9F9; font-weight: 700; }
+  </style>
+</head>
+<body class="antialiased selection:bg-tealbrand-100 selection:text-tealbrand-900">
+
+  <!-- TOP TRUST & ACCESSIBILITY BAR -->
+  <div class="bg-tealbrand-900 text-white text-xs sm:text-sm py-2 px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 sm:gap-4">
+        <span class="inline-flex items-center gap-1.5 font-medium text-emerald-300">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot"></span>
+          <span data-i18n="top_live">Care Coordinators Online (8 AM – 9 PM)</span>
+        </span>
+        <span class="hidden md:inline text-tealbrand-200">|</span>
+        <span class="hidden md:inline text-tealbrand-100" data-i18n="top_guarantee">Zero-Wait Guarantee: Wait &gt;15 mins? Booking fee refunded.</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="btnSeniorMode" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white font-medium transition text-xs" aria-pressed="false">
+          <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+          <span id="seniorModeLabel">Large Text</span>
+        </button>
+        <button id="btnLangToggle" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white font-medium transition text-xs">
+          <i data-lucide="languages" class="w-3.5 h-3.5"></i>
+          <span id="langToggleLabel">हिंदी</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STICKY MULTI-PAGE NAVIGATION -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <button type="button" data-page="home" class="page-link flex items-center gap-2.5 shrink-0 text-left">
+        <div class="w-10 h-10 rounded-xl bg-tealbrand-600 text-white flex items-center justify-center shadow-sm">
+          <i data-lucide="heart-pulse" class="w-5 h-5"></i>
+        </div>
+        <div class="leading-tight">
+          <span class="block text-base sm:text-lg font-extrabold tracking-tight text-tealbrand-900">D&amp;A Healthcare</span>
+          <span class="block text-[10px] sm:text-[11px] font-medium text-tealbrand-600" data-i18n="brand_tag">Dheeraj &amp; Ansh Healthcare</span>
+        </div>
+      </button>
+
+      <!-- Desktop Multi-Page Navigation -->
+      <nav class="hidden xl:flex items-center gap-1 text-sm font-medium text-slate-600">
+        <button type="button" data-page="home" class="page-link nav-pill active-nav whitespace-nowrap px-2.5 py-2 rounded-lg hover:text-tealbrand-600 transition" data-i18n="nav_home">Home</button>
+        <button type="button" data-page="doctors" class="page-link nav-pill whitespace-nowrap px-2.5 py-2 rounded-lg hover:text-tealbrand-600 transition" data-i18n="nav_doctors">Doctors</button>
+        <button type="button" data-page="physio" class="page-link nav-pill whitespace-nowrap px-2.5 py-2 rounded-lg hover:text-tealbrand-600 transition" data-i18n="nav_physio">Physiotherapy</button>
+        <button type="button" data-page="nursing" class="page-link nav-pill whitespace-nowrap px-2.5 py-2 rounded-lg hover:text-tealbrand-600 transition" data-i18n="nav_nursing">Nursing</button>
+        <button type="button" data-page="medicines" class="page-link nav-pill whitespace-nowrap px-2.5 py-2 rounded-lg hover:text-tealbrand-600 transition" data-i18n="nav_medicines">Medicines</button>
+        <button type="button" data-page="portable" class="page-link nav-pill whitespace-nowrap px-2.5 py-2 rounded-lg hover:text-tealbrand-600 transition" data-i18n="nav_portable">Portable Care</button>
+        <button type="button" data-page="vision" class="page-link nav-pill whitespace-nowrap px-2.5 py-2 rounded-lg hover:text-tealbrand-600 transition" data-i18n="nav_vision">Why Us</button>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="btnOpenMyBookings" type="button" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-tealbrand-50 text-tealbrand-800 hover:bg-tealbrand-100 text-xs sm:text-sm font-bold transition">
+          <i data-lucide="calendar-check" class="w-4 h-4"></i>
+          <span data-i18n="nav_bookings">Bookings</span>
+          <span id="navBookingCount" class="px-1.5 py-0.5 text-xs rounded-full bg-tealbrand-600 text-white font-bold">0</span>
+        </button>
+        <button id="btnHeaderCallback" type="button" class="hidden md:inline-flex whitespace-nowrap items-center gap-1.5 px-3 py-2 rounded-xl border border-tealbrand-200 text-tealbrand-700 hover:bg-tealbrand-50 text-xs sm:text-sm font-semibold transition">
+          <i data-lucide="phone-call" class="w-4 h-4"></i>
+          <span data-i18n="nav_callback">5-Min Call</span>
+        </button>
+        <button id="btnHeaderBook" type="button" class="inline-flex whitespace-nowrap items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-coral-500 hover:bg-coral-600 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+          <i data-lucide="calendar-plus" class="w-4 h-4"></i>
+          <span data-i18n="nav_book">Book Care</span>
+        </button>
+        <button id="btnMobileMenu" type="button" class="xl:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100" aria-label="Menu">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile / Tablet Multi-Page Menu -->
+    <div id="mobileMenu" class="hidden xl:hidden bg-white border-t border-slate-100 px-4 py-3 grid grid-cols-2 sm:grid-cols-4 gap-2 text-sm font-semibold">
+      <button type="button" data-page="home" class="page-link text-left px-3 py-2 rounded-lg hover:bg-tealbrand-50 text-slate-700">Home</button>
+      <button type="button" data-page="doctors" class="page-link text-left px-3 py-2 rounded-lg hover:bg-tealbrand-50 text-slate-700">Doctors</button>
+      <button type="button" data-page="physio" class="page-link text-left px-3 py-2 rounded-lg hover:bg-tealbrand-50 text-slate-700">Physiotherapy</button>
+      <button type="button" data-page="nursing" class="page-link text-left px-3 py-2 rounded-lg hover:bg-tealbrand-50 text-slate-700">Home Nursing</button>
+      <button type="button" data-page="medicines" class="page-link text-left px-3 py-2 rounded-lg hover:bg-tealbrand-50 text-slate-700">Medicines</button>
+      <button type="button" data-page="portable" class="page-link text-left px-3 py-2 rounded-lg hover:bg-tealbrand-50 text-slate-700">Portable X-Ray &amp; Labs</button>
+      <button type="button" data-page="vision" class="page-link text-left px-3 py-2 rounded-lg hover:bg-tealbrand-50 text-slate-700">Why Us &amp; Vision</button>
+      <button id="btnMobileBookings" type="button" class="text-left px-3 py-2 rounded-lg bg-tealbrand-50 text-tealbrand-800 flex items-center justify-between">
+        <span>My Bookings</span>
+        <span id="mobileBookingCount" class="px-2 py-0.5 text-xs rounded-full bg-tealbrand-600 text-white">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- PAGE 1: HOME -->
+    <div id="page-home" class="page-view active">
+      <section class="relative overflow-hidden bg-gradient-to-b from-tealbrand-50/80 via-warmbg to-warmbg pt-8 pb-14 lg:pt-14 lg:pb-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-tealbrand-200 text-tealbrand-800 text-xs sm:text-sm font-semibold shadow-sm">
+              <i data-lucide="shield-check" class="w-4 h-4 text-tealbrand-600"></i>
+              <span data-i18n="hero_badge">100% Background-Verified Female Physios, Nurses &amp; Partner Clinics</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.14]" data-i18n="hero_title">
+              Skip the hospital queue.<br />
+              <span class="text-tealbrand-600">Trusted care comes home.</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed" data-i18n="hero_sub">
+              Book verified <strong>female physiotherapists</strong>, zero-wait <strong>General Medicine &amp; specialist slots</strong>, at-home <strong>portable X-ray, ECG &amp; blood tests</strong>, trained <strong>nurses</strong>, medicines, and guided <strong>surgery support</strong>—all in 30 seconds.
+            </p>
+
+            <!-- Quick Start Intent Widget (Hick's Law) -->
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-tealbrand-100 shadow-sm space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-tealbrand-700" data-i18n="quick_prompt">Quick Start — Open a Dedicated Department</span>
+                <span class="text-xs text-slate-400" data-i18n="quick_tap">Tap to explore or book</span>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+                <button type="button" data-page="physio" class="page-link flex flex-col items-start p-3 rounded-xl border border-slate-200 hover:border-tealbrand-600 hover:bg-tealbrand-50 text-left transition">
+                  <i data-lucide="accessibility" class="w-5 h-5 text-tealbrand-600 mb-1.5"></i>
+                  <span class="text-xs font-bold text-slate-800" data-i18n="q_physio">Female Physio</span>
+                  <span class="text-[11px] text-slate-500">₹700 at home</span>
+                </button>
+                <button type="button" data-page="doctors" class="page-link flex flex-col items-start p-3 rounded-xl border border-slate-200 hover:border-tealbrand-600 hover:bg-tealbrand-50 text-left transition">
+                  <i data-lucide="stethoscope" class="w-5 h-5 text-tealbrand-600 mb-1.5"></i>
+                  <span class="text-xs font-bold text-slate-800" data-i18n="q_doctor">Doctors</span>
+                  <span class="text-[11px] text-slate-500">₹500 zero-wait</span>
+                </button>
+                <button type="button" data-page="nursing" class="page-link flex flex-col items-start p-3 rounded-xl border border-slate-200 hover:border-tealbrand-600 hover:bg-tealbrand-50 text-left transition">
+                  <i data-lucide="heart-handshake" class="w-5 h-5 text-tealbrand-600 mb-1.5"></i>
+                  <span class="text-xs font-bold text-slate-800">Home Nurse</span>
+                  <span class="text-[11px] text-slate-500">From ₹350</span>
+                </button>
+                <button type="button" data-page="portable" class="page-link flex flex-col items-start p-3 rounded-xl border border-slate-200 hover:border-tealbrand-600 hover:bg-tealbrand-50 text-left transition">
+                  <i data-lucide="scan-line" class="w-5 h-5 text-tealbrand-600 mb-1.5"></i>
+                  <span class="text-xs font-bold text-slate-800" data-i18n="q_xray">X-Ray &amp; ECG</span>
+                  <span class="text-[11px] text-slate-500">ECG ₹450 · X-Ray ₹1500</span>
+                </button>
+                <button type="button" data-page="medicines" class="page-link col-span-2 sm:col-span-1 flex flex-col items-start p-3 rounded-xl border border-slate-200 hover:border-tealbrand-600 hover:bg-tealbrand-50 text-left transition">
+                  <i data-lucide="pill" class="w-5 h-5 text-tealbrand-600 mb-1.5"></i>
+                  <span class="text-xs font-bold text-slate-800">Medicines</span>
+                  <span class="text-[11px] text-slate-500">Express MRP</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <button id="btnHeroBook" type="button" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-coral-500 hover:bg-coral-600 text-white font-bold text-base shadow-md shadow-coral-500/20 transition">
+                <i data-lucide="calendar-check-2" class="w-5 h-5"></i>
+                <span data-i18n="hero_cta_book">Book Now in 30 Seconds</span>
+              </button>
+              <a href="#doctor-matcher" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-white hover:bg-tealbrand-50 border border-tealbrand-200 text-tealbrand-800 font-semibold text-base transition">
+                <i data-lucide="compass" class="w-5 h-5 text-tealbrand-600"></i>
+                <span data-i18n="hero_cta_match">Help Me Find the Right Doctor</span>
+              </a>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm text-slate-600 pt-1">
+              <span class="inline-flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i> <span data-i18n="trust_1">Pay After Visit / UPI</span></span>
+              <span class="inline-flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i> <span data-i18n="trust_2">NABL &amp; AERB Certified Partners</span></span>
+              <span class="inline-flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i> <span data-i18n="trust_3">Zero Hidden Charges</span></span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 relative">
+            <div class="rounded-3xl overflow-hidden shadow-xl border-4 border-white relative">
+              <img src="images/hero-physio.jpg" alt="Compassionate female physiotherapist assisting an elderly patient at home" class="w-full h-auto object-cover aspect-[16/11]" />
+              <div class="absolute bottom-3 left-3 right-3 bg-white/95 backdrop-blur rounded-2xl p-3.5 shadow-lg border border-tealbrand-100 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-full bg-tealbrand-100 text-tealbrand-700 flex items-center justify-center shrink-0">
+                    <i data-lucide="clock-3" class="w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <p class="text-xs font-bold text-slate-900" data-i18n="float_title">Next Zero-Wait Slot Available</p>
+                    <p class="text-xs text-tealbrand-700 font-medium" id="nextSlotLiveText">Today · 45 mins from now</p>
+                  </div>
+                </div>
+                <button type="button" id="btnFloatBook" class="px-3 py-1.5 rounded-lg bg-tealbrand-600 hover:bg-tealbrand-700 text-white text-xs font-bold shrink-0 transition">
+                  Reserve
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ALL 7 SERVICES OVERVIEW -->
+      <section id="services" class="py-14 lg:py-20 bg-white border-y border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-tealbrand-600" data-i18n="sec_srv_kicker">ALL-IN-ONE HEALTHCARE</span>
+              <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-1" data-i18n="sec_srv_title">7 Essential Services, Dedicated Pages &amp; Teams</h2>
+              <p class="text-slate-600 mt-2 max-w-2xl" data-i18n="sec_srv_sub">Explore any department in detail or book directly with transparent upfront ₹ pricing.</p>
+            </div>
+            <div class="flex flex-wrap gap-2" id="serviceFilterBar">
+              <button type="button" data-filter="all" class="srv-filter-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-tealbrand-600 text-white transition">All (7)</button>
+              <button type="button" data-filter="home" class="srv-filter-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-tealbrand-50 transition">At Home</button>
+              <button type="button" data-filter="clinic" class="srv-filter-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-tealbrand-50 transition">Clinic &amp; Surgery</button>
+              <button type="button" data-filter="female" class="srv-filter-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-coral-50 text-coral-700 hover:bg-coral-100 transition">Female Specialist</button>
+            </div>
+          </div>
+
+          <div id="servicesGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+          <div class="mt-8 rounded-2xl bg-tealbrand-50 border border-tealbrand-200 p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div class="flex items-start gap-3.5">
+              <div class="w-11 h-11 rounded-xl bg-tealbrand-600 text-white flex items-center justify-center shrink-0">
+                <i data-lucide="file-up" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-slate-900 text-base sm:text-lg" data-i18n="rx_title">Have a Doctor's Prescription? Order Medicines or Portable Tests in 1 Tap</h3>
+                <p class="text-sm text-slate-600 mt-0.5" data-i18n="rx_sub">Upload a photo of your prescription or type your medicine names—delivered straight from licensed local pharmacies.</p>
+              </div>
+            </div>
+            <button id="btnOpenRxModal" type="button" class="px-5 py-2.5 rounded-xl bg-tealbrand-600 hover:bg-tealbrand-700 text-white font-semibold text-sm shrink-0 transition">
+              Upload / Order Medicines
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- GUIDED SYMPTOM-TO-DOCTOR MATCHER -->
+      <section id="doctor-matcher" class="py-14 lg:py-20 bg-warmbg">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+          <div class="text-center max-w-2xl mx-auto mb-10">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-coral-50 text-coral-700 text-xs font-bold uppercase tracking-wider">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Guided Care Navigator
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-3" data-i18n="match_title">Not sure which doctor or service you need?</h2>
+            <p class="text-slate-600 mt-2" data-i18n="match_sub">Answer 2 simple questions. We'll match you to the right specialist, transparent price, and fastest care option—zero guesswork.</p>
+          </div>
+
+          <div class="bg-white rounded-3xl border border-tealbrand-100 shadow-lg p-6 sm:p-8">
+            <div class="mb-6">
+              <label class="block text-sm font-bold text-slate-800 mb-3">1. What health concern are you facing today?</label>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-3" id="symptomOptions">
+                <button type="button" data-symptom="pain" class="symptom-btn p-3.5 rounded-2xl border-2 border-slate-200 hover:border-tealbrand-500 text-left transition">
+                  <span class="block font-bold text-sm text-slate-900">Back, Knee or Joint Pain</span>
+                  <span class="block text-xs text-slate-500 mt-0.5">Stiffness, injury, post-op rehab</span>
+                </button>
+                <button type="button" data-symptom="fever" class="symptom-btn p-3.5 rounded-2xl border-2 border-slate-200 hover:border-tealbrand-500 text-left transition">
+                  <span class="block font-bold text-sm text-slate-900">Fever, Cold or General Checkup</span>
+                  <span class="block text-xs text-slate-500 mt-0.5">BP, diabetes, routine medicine</span>
+                </button>
+                <button type="button" data-symptom="women" class="symptom-btn p-3.5 rounded-2xl border-2 border-slate-200 hover:border-tealbrand-500 text-left transition">
+                  <span class="block font-bold text-sm text-slate-900">Women's / Post-Pregnancy Care</span>
+                  <span class="block text-xs text-slate-500 mt-0.5">Female physio, pelvic/maternal</span>
+                </button>
+                <button type="button" data-symptom="senior" class="symptom-btn p-3.5 rounded-2xl border-2 border-slate-200 hover:border-tealbrand-500 text-left transition">
+                  <span class="block font-bold text-sm text-slate-900">Elderly / Bedridden Care</span>
+                  <span class="block text-xs text-slate-500 mt-0.5">Home nursing, X-ray, blood tests</span>
+                </button>
+                <button type="button" data-symptom="tests" class="symptom-btn p-3.5 rounded-2xl border-2 border-slate-200 hover:border-tealbrand-500 text-left transition">
+                  <span class="block font-bold text-sm text-slate-900">Need X-Ray, ECG or Blood Tests</span>
+                  <span class="block text-xs text-slate-500 mt-0.5">Portable devices at your bedside</span>
+                </button>
+                <button type="button" data-symptom="surgery" class="symptom-btn p-3.5 rounded-2xl border-2 border-slate-200 hover:border-tealbrand-500 text-left transition">
+                  <span class="block font-bold text-sm text-slate-900">Planning a Surgery</span>
+                  <span class="block text-xs text-slate-500 mt-0.5">Right surgeon &amp; cost comparison</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="mb-6">
+              <label class="block text-sm font-bold text-slate-800 mb-3">2. Where do you prefer to receive care?</label>
+              <div class="flex flex-wrap gap-3" id="carePrefOptions">
+                <button type="button" data-pref="home" class="pref-btn px-4 py-2.5 rounded-xl border-2 border-tealbrand-600 bg-tealbrand-50 text-tealbrand-900 font-semibold text-sm transition">
+                  At Home (Most Comfortable)
+                </button>
+                <button type="button" data-pref="clinic" class="pref-btn px-4 py-2.5 rounded-xl border-2 border-slate-200 text-slate-700 hover:border-tealbrand-500 font-semibold text-sm transition">
+                  Zero-Wait Partner Clinic
+                </button>
+                <button type="button" data-pref="female_only" class="pref-btn px-4 py-2.5 rounded-xl border-2 border-slate-200 text-slate-700 hover:border-coral-500 font-semibold text-sm transition">
+                  Female Specialist Only (At Home)
+                </button>
+              </div>
+            </div>
+
+            <div id="matcherResult" class="rounded-2xl bg-tealbrand-900 text-white p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-5">
+              <div class="space-y-1.5">
+                <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-300">
+                  <i data-lucide="check-circle" class="w-4 h-4"></i> Recommended Care Plan
+                </div>
+                <h3 id="matchRecTitle" class="text-xl font-bold text-white">Home Physiotherapy with Verified Female Specialist</h3>
+                <p id="matchRecDesc" class="text-sm text-tealbrand-100 max-w-xl">Our BPT/MPT female physiotherapist visits your home with portable TENS/IFT equipment for targeted pain relief and mobility recovery.</p>
+                <div class="flex flex-wrap items-center gap-4 pt-1 text-xs text-tealbrand-200">
+                  <span id="matchRecPrice" class="font-bold text-white text-sm">Transparent Fee: ₹700</span>
+                  <span id="matchRecEta">• Earliest Visit: Today within 60 mins</span>
+                </div>
+              </div>
+              <div class="flex flex-col sm:flex-row gap-2.5 shrink-0">
+                <button id="btnBookMatched" type="button" class="px-5 py-3 rounded-xl bg-coral-500 hover:bg-coral-600 text-white font-bold text-sm transition">
+                  Book This Care Plan
+                </button>
+                <button id="btnCallMatched" type="button" class="px-4 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm transition">
+                  Talk to Care Team
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SURGERY CONCIERGE -->
+      <section id="surgery" class="py-14 lg:py-20 bg-white border-y border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <span class="text-xs font-bold uppercase tracking-widest text-coral-600">END-TO-END SURGERY NAVIGATION</span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 leading-tight">
+              Planning a surgery? Never walk into a hospital confused.
+            </h2>
+            <p class="text-slate-600 text-base">
+              Our dedicated Care Coordinators help you pick the right specialist surgeon, compare transparent hospital packages, arrange pre-op home blood tests &amp; X-rays, and set up post-op home nursing and physiotherapy—with <strong>₹0 consultation fee</strong> for surgery guidance.
+            </p>
+            <div class="bg-warmbg rounded-2xl border border-slate-200 p-5 space-y-4">
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-500">Select a procedure to preview D&amp;A's included support:</label>
+              <div class="flex flex-wrap gap-2" id="surgeryTabs">
+                <button type="button" data-surg="ortho" class="surg-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-tealbrand-600 text-white transition">Knee / Ortho</button>
+                <button type="button" data-surg="cataract" class="surg-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-tealbrand-50 transition">Cataract / Eye</button>
+                <button type="button" data-surg="laparo" class="surg-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-tealbrand-50 transition">Gallbladder / Hernia</button>
+                <button type="button" data-surg="maternity" class="surg-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-tealbrand-50 transition">Maternity / C-Section</button>
+              </div>
+              <div id="surgeryDetails" class="p-4 rounded-xl bg-white border border-tealbrand-100 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h4 id="surgTitle" class="font-bold text-tealbrand-900">Knee / Orthopedic Surgery Support</h4>
+                  <span id="surgCost" class="text-xs font-bold px-2.5 py-1 rounded-full bg-tealbrand-50 text-tealbrand-700 border border-tealbrand-200">Care Coordination: FREE</span>
+                </div>
+                <p id="surgDesc" class="text-sm text-slate-700">We match you with experienced orthopedic surgeons, compare 2–3 transparent hospital quotes, organize home pre-op blood &amp; X-ray tests, and assign a verified physiotherapist for post-discharge mobility rehab.</p>
+              </div>
+              <button id="btnBookSurgery" type="button" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-coral-500 hover:bg-coral-600 text-white font-bold text-sm transition">
+                Request Free Surgery Care Coordinator Call
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="rounded-3xl overflow-hidden shadow-lg border-4 border-tealbrand-50">
+              <img src="images/family-care.jpg" alt="Indian family calmly booking healthcare together on smartphone" class="w-full h-auto object-cover" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- WHY CHOOSE US PREVIEW ON HOME -->
+      <section id="why-choose-home" class="py-14 lg:py-20 bg-warmbg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-tealbrand-600">WHY CHOOSE D&amp;A HEALTHCARE</span>
+              <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-1">Built around human trust, dignity, and zero waiting</h2>
+            </div>
+            <button type="button" data-page="vision" class="page-link inline-flex items-center gap-1.5 text-sm font-bold text-tealbrand-700 hover:text-tealbrand-900">
+              Read Full Story &amp; Vision <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="soft-card rounded-2xl p-6 space-y-2.5">
+              <div class="w-10 h-10 rounded-xl bg-coral-50 text-coral-600 flex items-center justify-center"><i data-lucide="shield-check" class="w-5 h-5"></i></div>
+              <h3 class="font-extrabold text-slate-900">Female-First Safety Protocol</h3>
+              <p class="text-sm text-slate-600">Aadhaar, clinical degree &amp; police-verified female physiotherapists and nurses with live GPS check-in and WhatsApp ID sharing before arrival.</p>
+            </div>
+            <div class="soft-card rounded-2xl p-6 space-y-2.5">
+              <div class="w-10 h-10 rounded-xl bg-tealbrand-50 text-tealbrand-600 flex items-center justify-center"><i data-lucide="clock" class="w-5 h-5"></i></div>
+              <h3 class="font-extrabold text-slate-900">15-Minute Zero-Wait Guarantee</h3>
+              <p class="text-sm text-slate-600">Stop wasting 3 hours in crowded waiting rooms. If your confirmed clinic slot is delayed beyond 15 minutes, your booking fee is refunded.</p>
+            </div>
+            <div class="soft-card rounded-2xl p-6 space-y-2.5">
+              <div class="w-10 h-10 rounded-xl bg-tealbrand-50 text-tealbrand-600 flex items-center justify-center"><i data-lucide="scan-line" class="w-5 h-5"></i></div>
+              <h3 class="font-extrabold text-slate-900">Hospital Devices at Your Bedside</h3>
+              <p class="text-sm text-slate-600">AERB-certified portable X-ray, 12-lead ECG, Holter, NABL blood tests, and oxygen/CPAP delivered home so seniors never suffer painful travel.</p>
+            </div>
+            <div class="soft-card rounded-2xl p-6 space-y-2.5">
+              <div class="w-10 h-10 rounded-xl bg-tealbrand-50 text-tealbrand-600 flex items-center justify-center"><i data-lucide="headphones" class="w-5 h-5"></i></div>
+              <h3 class="font-extrabold text-slate-900">Real Human Care Coordinators</h3>
+              <p class="text-sm text-slate-600">Not a cold app—speak to a caring local Hindi/English coordinator in 5 minutes who matches your exact symptom to the right specialist.</p>
+            </div>
+            <div class="soft-card rounded-2xl p-6 space-y-2.5">
+              <div class="w-10 h-10 rounded-xl bg-tealbrand-50 text-tealbrand-600 flex items-center justify-center"><i data-lucide="indian-rupee" class="w-5 h-5"></i></div>
+              <h3 class="font-extrabold text-slate-900">100% Upfront Transparent Pricing</h3>
+              <p class="text-sm text-slate-600">Every service shows its exact ₹ fee before you book. Genuine pharmacy GST bills, transparent surgery quotes, and pay-after-visit convenience.</p>
+            </div>
+            <div class="soft-card rounded-2xl p-6 space-y-2.5">
+              <div class="w-10 h-10 rounded-xl bg-tealbrand-50 text-tealbrand-600 flex items-center justify-center"><i data-lucide="heart-pulse" class="w-5 h-5"></i></div>
+              <h3 class="font-extrabold text-slate-900">Complete Family Continuity</h3>
+              <p class="text-sm text-slate-600">From initial doctor consult to portable X-ray, surgery navigation, home nursing, medicines, and physio rehab—one team remembers your full history.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- PAGE 2: DOCTORS -->
+    <div id="page-doctors" class="page-view">
+      <section class="bg-gradient-to-b from-tealbrand-50 to-warmbg py-12 lg:py-16 border-b border-tealbrand-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div class="max-w-2xl space-y-4">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-tealbrand-200 text-tealbrand-700 text-xs font-bold uppercase">Zero-Wait Doctor Department</span>
+            <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 leading-tight">General Medicine &amp; Specialist Doctors — <span class="text-tealbrand-600">Zero Waiting Lines</span></h1>
+            <p class="text-slate-600 text-base sm:text-lg">Arrive on time, walk straight into the consultation room. Our care coordinators confirm every slot 30 minutes prior so you never waste hours in a crowded clinic.</p>
+            <div class="flex flex-wrap gap-3 pt-1">
+              <button type="button" data-quick-service="doctor" class="quick-intent-btn px-5 py-3 rounded-xl bg-coral-500 hover:bg-coral-600 text-white font-bold text-sm transition">Book General Physician (₹500)</button>
+              <button type="button" class="btn-trigger-cb px-5 py-3 rounded-xl bg-white border border-tealbrand-200 text-tealbrand-800 font-semibold text-sm hover:bg-tealbrand-50 transition">Not Sure Which Doctor? Ask Free</button>
+            </div>
+          </div>
+          <div class="bg-tealbrand-900 text-white rounded-3xl p-6 max-w-sm w-full space-y-3 shadow-lg">
+            <div class="flex items-center gap-2 text-emerald-300 text-xs font-bold uppercase"><i data-lucide="shield-check" class="w-4 h-4"></i> D&amp;A Punctuality Promise</div>
+            <p class="text-lg font-extrabold">Wait &gt;15 Minutes? 100% Booking Fee Refunded.</p>
+            <p class="text-xs text-tealbrand-100">All partner doctors are NMC-registered. Choose in-clinic zero-wait visits, senior home doctor visits, or video teleconsults.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-12 lg:py-16 max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+          <h2 class="text-2xl font-extrabold text-slate-900">Browse by Specialty</h2>
+          <div class="flex flex-wrap gap-2" id="docSpecialtyFilters">
+            <button type="button" data-spec="all" class="doc-filter-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-tealbrand-600 text-white">All Specialties</button>
+            <button type="button" data-spec="general" class="doc-filter-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-tealbrand-50">General Medicine</button>
+            <button type="button" data-spec="ortho" class="doc-filter-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-tealbrand-50">Orthopedics</button>
+            <button type="button" data-spec="gynec" class="doc-filter-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-tealbrand-50">Gynecology</button>
+            <button type="button" data-spec="cardio" class="doc-filter-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-tealbrand-50">Cardiology</button>
+            <button type="button" data-spec="peds" class="doc-filter-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-tealbrand-50">Pediatrics &amp; ENT</button>
+          </div>
+        </div>
+        <div id="doctorsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </section>
+    </div>
+
+    <!-- PAGE 3: PHYSIOTHERAPY -->
+    <div id="page-physio" class="page-view">
+      <section class="bg-gradient-to-b from-coral-50/70 via-warmbg to-warmbg py-12 lg:py-16 border-b border-coral-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-coral-100 text-coral-700 text-xs font-bold uppercase">Female-First Flagship Department</span>
+            <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 leading-tight">Verified Female &amp; General <span class="text-tealbrand-600">Physiotherapy at Home</span></h1>
+            <p class="text-slate-600 text-base sm:text-lg">Heal faster in the comfort and privacy of your home. Our salaried, uniformed BPT/MPT female physiotherapists bring full clinical therapy equipment directly to your doorstep.</p>
+            <div class="grid sm:grid-cols-3 gap-3 pt-1">
+              <div class="bg-white rounded-2xl p-4 border border-tealbrand-100">
+                <span class="text-xs font-bold text-tealbrand-600">Single Session</span>
+                <p class="text-2xl font-extrabold text-slate-900 mt-1">₹700</p>
+                <p class="text-xs text-slate-500">45–50 min therapy + kit</p>
+              </div>
+              <div class="bg-white rounded-2xl p-4 border-2 border-tealbrand-600 relative">
+                <span class="absolute -top-2.5 right-3 bg-tealbrand-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">Most Popular</span>
+                <span class="text-xs font-bold text-tealbrand-600">10-Session Recovery</span>
+                <p class="text-2xl font-extrabold text-slate-900 mt-1">₹6,300</p>
+                <p class="text-xs text-emerald-700 font-semibold">Save ₹700 (₹630/visit)</p>
+              </div>
+              <div class="bg-white rounded-2xl p-4 border border-tealbrand-100">
+                <span class="text-xs font-bold text-coral-600">Female Guarantee</span>
+                <p class="text-2xl font-extrabold text-slate-900 mt-1">100%</p>
+                <p class="text-xs text-slate-500">Police &amp; degree verified</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <button type="button" data-quick-service="physio" class="quick-intent-btn px-6 py-3.5 rounded-xl bg-coral-500 hover:bg-coral-600 text-white font-bold text-sm transition">Book Verified Female Physio (₹700)</button>
+              <button type="button" class="btn-trigger-cb px-5 py-3.5 rounded-xl bg-white border border-tealbrand-200 text-tealbrand-800 font-semibold text-sm hover:bg-tealbrand-50 transition">Free Physio Assessment Call</button>
+            </div>
+          </div>
+          <div class="lg:col-span-5">
+            <div class="rounded-3xl overflow-hidden shadow-xl border-4 border-white">
+              <img src="images/hero-physio.jpg" alt="Female physiotherapist treating senior patient at home" class="w-full h-auto object-cover" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-12 lg:py-16 max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
+        <div>
+          <h2 class="text-2xl font-extrabold text-slate-900 mb-6">Specialized Home Physiotherapy Programs</h2>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="soft-card rounded-2xl p-6 space-y-2">
+              <h3 class="font-extrabold text-tealbrand-900">Women's &amp; Post-Pregnancy Rehab</h3>
+              <p class="text-sm text-slate-600">Dedicated female physiotherapist for post-C-section core recovery, pelvic floor strengthening, prenatal back pain, and diastasis recti.</p>
+            </div>
+            <div class="soft-card rounded-2xl p-6 space-y-2">
+              <h3 class="font-extrabold text-tealbrand-900">Back, Slip Disc &amp; Sciatica Relief</h3>
+              <p class="text-sm text-slate-600">Targeted manual therapy, lumbar mobilization, IFT/TENS electrotherapy, and posture correction without painful clinic commutes.</p>
+            </div>
+            <div class="soft-card rounded-2xl p-6 space-y-2">
+              <h3 class="font-extrabold text-tealbrand-900">Knee Replacement &amp; Post-Op Rehab</h3>
+              <p class="text-sm text-slate-600">Structured 10–15 day post-surgical recovery protocol to restore knee bending, walking confidence, and muscle strength safely.</p>
+            </div>
+            <div class="soft-card rounded-2xl p-6 space-y-2">
+              <h3 class="font-extrabold text-tealbrand-900">Stroke &amp; Neurological Recovery</h3>
+              <p class="text-sm text-slate-600">Patient, daily neuro-rehab for paralysis, Parkinson's, balance training, and restoring hand/leg motor coordination at home.</p>
+            </div>
+            <div class="soft-card rounded-2xl p-6 space-y-2">
+              <h3 class="font-extrabold text-tealbrand-900">Frozen Shoulder &amp; Sports Injuries</h3>
+              <p class="text-sm text-slate-600">Ultrasonic therapy, dry needling/taping where advised, and progressive range-of-motion exercises for rapid pain-free recovery.</p>
+            </div>
+            <div class="soft-card rounded-2xl p-6 space-y-2">
+              <h3 class="font-extrabold text-tealbrand-900">Senior Mobility &amp; Fall Prevention</h3>
+              <p class="text-sm text-slate-600">Gentle strength, arthritis joint lubrication, and walking-aid training for elderly parents with live session alerts sent to family.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-3xl bg-tealbrand-900 text-white p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-2xl">
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-300">PORTABLE THERAPY KIT INCLUDED</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold">We bring clinical physio machines right to your living room</h3>
+            <p class="text-sm text-tealbrand-100">Every D&amp;A physiotherapist carries a sanitized portable kit containing <strong>TENS (Pain Relief)</strong>, <strong>IFT (Deep Muscle Therapy)</strong>, <strong>Portable Therapeutic Ultrasound</strong>, resistance bands, and goniometer—at zero extra equipment rental charge.</p>
+          </div>
+          <button type="button" data-quick-service="physio" class="quick-intent-btn px-6 py-3.5 rounded-xl bg-coral-500 hover:bg-coral-600 text-white font-bold text-sm shrink-0 transition">Book First Session</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- PAGE 4: HOME NURSING -->
+    <div id="page-nursing" class="page-view">
+      <section class="bg-gradient-to-b from-tealbrand-50 to-warmbg py-12 lg:py-16 border-b border-tealbrand-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-tealbrand-200 text-tealbrand-700 text-xs font-bold uppercase">Trained GNM &amp; B.Sc. Nursing</span>
+            <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 leading-tight">Compassionate, Hospital-Trained <span class="text-tealbrand-600">Nurses at Home</span></h1>
+            <p class="text-slate-600 text-base sm:text-lg">Whether you need a quick 20-minute IV injection/dressing visit or dedicated 12-hour and 24-hour bedside nursing after surgery, our verified nurses care for your loved ones like family.</p>
+            <div class="grid sm:grid-cols-3 gap-3 pt-1">
+              <div class="bg-white rounded-2xl p-4 border border-slate-200">
+                <span class="text-xs font-bold text-tealbrand-600">Quick Clinical Visit</span>
+                <p class="text-2xl font-extrabold text-slate-900 mt-1">₹350</p>
+                <p class="text-xs text-slate-500">Injection, IV drip, dressing</p>
+              </div>
+              <div class="bg-white rounded-2xl p-4 border-2 border-tealbrand-600">
+                <span class="text-xs font-bold text-tealbrand-600">12-Hr Day/Night Shift</span>
+                <p class="text-2xl font-extrabold text-slate-900 mt-1">₹1,200</p>
+                <p class="text-xs text-slate-500">Full bedside clinical care</p>
+              </div>
+              <div class="bg-white rounded-2xl p-4 border border-slate-200">
+                <span class="text-xs font-bold text-tealbrand-600">24-Hr Live-In Care</span>
+                <p class="text-2xl font-extrabold text-slate-900 mt-1">₹2,200</p>
+                <p class="text-xs text-slate-500">Round-the-clock monitoring</p>
+              </div>
+            </div>
+            <button type="button" data-quick-service="nurse" class="quick-intent-btn px-6 py-3.5 rounded-xl bg-coral-500 hover:bg-coral-600 text-white font-bold text-sm transition">Book a Verified Home Nurse</button>
+          </div>
+          <div class="lg:col-span-5">
+            <div class="rounded-3xl overflow-hidden shadow-xl border-4 border-white">
+              <img src="images/home-nurse.jpg" alt="Trained Indian female nurse checking blood pressure at home" class="w-full h-auto object-cover" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-12 lg:py-16 max-w-7xl mx-auto px-4 sm:px-6">
+        <h2 class="text-2xl font-extrabold text-slate-900 mb-6">Clinical Nursing Services Provided at Home</h2>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="soft-card rounded-2xl p-5 space-y-2">
+            <i data-lucide="syringe" class="w-6 h-6 text-tealbrand-600"></i>
+            <h3 class="font-bold text-slate-900">Injections &amp; IV Cannulation</h3>
+            <p class="text-xs text-slate-600">IM/IV injections, antibiotic drips, saline infusions, and pain-free cannula changes using sterile disposables.</p>
+          </div>
+          <div class="soft-card rounded-2xl p-5 space-y-2">
+            <i data-lucide="bandage" class="w-6 h-6 text-tealbrand-600"></i>
+            <h3 class="font-bold text-slate-900">Post-Surgery Wound Care</h3>
+            <p class="text-xs text-slate-600">Aseptic surgical dressing, stitch/staple removal, bed-sore prevention, and infection monitoring.</p>
+          </div>
+          <div class="soft-card rounded-2xl p-5 space-y-2">
+            <i data-lucide="activity" class="w-6 h-6 text-tealbrand-600"></i>
+            <h3 class="font-bold text-slate-900">Catheter &amp; Ryles Tube Care</h3>
+            <p class="text-xs text-slate-600">Urinary catheter insertion/change, Ryles tube feeding, tracheostomy suctioning, and oxygen support.</p>
+          </div>
+          <div class="soft-card rounded-2xl p-5 space-y-2">
+            <i data-lucide="heart-handshake" class="w-6 h-6 text-tealbrand-600"></i>
+            <h3 class="font-bold text-slate-900">Elderly &amp; Vitals Care</h3>
+            <p class="text-xs text-slate-600">Daily BP/sugar/SpO2 charting, timely medication reminders, hygiene assistance, and WhatsApp shift updates to family.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- PAGE 5: MEDICINES -->
+    <div id="page-medicines" class="page-view">
+      <section class="bg-gradient-to-b from-tealbrand-50 to-warmbg py-12 lg:py-16 border-b border-tealbrand-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-tealbrand-200 text-tealbrand-700 text-xs font-bold uppercase">Licensed Local Pharmacy Network</span>
+            <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 leading-tight">100% Genuine Medicines <span class="text-tealbrand-600">Delivered to Your Door</span></h1>
+            <p class="text-slate-600 text-base sm:text-lg">Never run out of critical blood pressure, diabetes, heart, or post-surgery medicines. Fulfilled strictly through licensed retail pharmacies with original GST bills and pay-on-delivery.</p>
+            <div class="flex flex-wrap gap-3 text-xs font-semibold text-tealbrand-800">
+              <span class="px-3 py-1.5 rounded-full bg-white border border-tealbrand-200">✓ 60-Min Express Delivery</span>
+              <span class="px-3 py-1.5 rounded-full bg-white border border-tealbrand-200">✓ Genuine MRP GST Bill</span>
+              <span class="px-3 py-1.5 rounded-full bg-white border border-tealbrand-200">✓ Monthly Senior Auto-Refill</span>
+            </div>
+          </div>
+          <div class="lg:col-span-5 bg-white rounded-3xl p-6 shadow-lg border border-tealbrand-100 space-y-4">
+            <h3 class="font-extrabold text-lg text-slate-900 flex items-center gap-2"><i data-lucide="file-up" class="w-5 h-5 text-tealbrand-600"></i> Quick Prescription / Medicine Order</h3>
+            <form id="medPageForm" class="space-y-3">
+              <input id="medPageFile" type="file" accept="image/*,.pdf" class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-tealbrand-50 file:text-tealbrand-700 file:font-semibold" />
+              <textarea id="medPageNotes" rows="3" required placeholder="Type medicine names or click quick-add items below..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-tealbrand-600"></textarea>
+              <div class="grid grid-cols-2 gap-2.5">
+                <input id="medPagePhone" type="tel" required placeholder="10-digit Mobile" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-tealbrand-600" />
+                <input id="medPageAddr" type="text" required placeholder="Home Area / Colony" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-tealbrand-600" />
+              </div>
+              <label class="flex items-center gap-2 text-xs text-slate-700 font-medium cursor-pointer">
+                <input id="medAutoRefill" type="checkbox" class="w-4 h-4 accent-tealbrand-600 rounded" />
+                Enable free Monthly Auto-Refill WhatsApp Reminder (Great for parents)
+              </label>
+              <button type="submit" class="w-full py-3 rounded-xl bg-coral-500 hover:bg-coral-600 text-white font-bold text-sm transition">Order Medicines Now</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-12 max-w-7xl mx-auto px-4 sm:px-6">
+        <h2 class="text-xl font-extrabold text-slate-900 mb-4">Tap to Quick-Add Common Care Kits to Your Order</h2>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4" id="medQuickKits">
+          <button type="button" data-kit="Monthly BP & Diabetes Refill (Send Rx on WhatsApp)" class="med-kit-btn soft-card rounded-2xl p-4 text-left">
+            <span class="text-xs font-bold text-tealbrand-600">CHRONIC CARE</span>
+            <h4 class="font-bold text-slate-900 mt-1">Monthly BP &amp; Diabetes Refill</h4>
+            <p class="text-xs text-slate-500 mt-1">Tap to add to order box →</p>
+          </button>
+          <button type="button" data-kit="Post-Surgery Sterile Dressing & Antiseptic Kit" class="med-kit-btn soft-card rounded-2xl p-4 text-left">
+            <span class="text-xs font-bold text-coral-600">SURGICAL</span>
+            <h4 class="font-bold text-slate-900 mt-1">Post-Op Dressing &amp; Wound Kit</h4>
+            <p class="text-xs text-slate-500 mt-1">Tap to add to order box →</p>
+          </button>
+          <button type="button" data-kit="Adult Diapers, Underpads & Senior Hygiene Pack" class="med-kit-btn soft-card rounded-2xl p-4 text-left">
+            <span class="text-xs font-bold text-tealbrand-600">ELDERLY CARE</span>
+            <h4 class="font-bold text-slate-900 mt-1">Senior Bedside Hygiene Pack</h4>
+            <p class="text-xs text-slate-500 mt-1">Tap to add to order box →</p>
+          </button>
+          <button type="button" data-kit="Digital BP Monitor / Glucometer Strips / Nebulizer Mask" class="med-kit-btn soft-card rounded-2xl p-4 text-left">
+            <span class="text-xs font-bold text-tealbrand-600">HOME DEVICES</span>
+            <h4 class="font-bold text-slate-900 mt-1">Glucometer Strips &amp; Nebulizer Kit</h4>
+            <p class="text-xs text-slate-500 mt-1">Tap to add to order box →</p>
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- PAGE 6: PORTABLE DIAGNOSTICS PROGRAM -->
+    <div id="page-portable" class="page-view">
+      <section class="bg-gradient-to-b from-tealbrand-900 to-tealbrand-800 text-white py-12 lg:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-emerald-300 text-xs font-bold uppercase">D&amp;A Portable Home Diagnostics Program</span>
+            <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight">X-Ray, ECG, Holter &amp; Lab Tests — <span class="text-emerald-300">Right at Your Bedside</span></h1>
+            <p class="text-tealbrand-100 text-base sm:text-lg">No ambulance needed for routine imaging or heart checks. Our AERB-licensed &amp; NABL-accredited diagnostic partners bring hospital-grade portable machines directly into your home with certified technicians and doctor-signed digital reports.</p>
+          </div>
+          <div class="lg:col-span-5 bg-white/10 backdrop-blur rounded-3xl p-6 border border-white/15 space-y-3">
+            <h3 class="font-bold text-base text-emerald-300">Why Portable Care Matters</h3>
+            <ul class="space-y-2 text-sm text-tealbrand-50">
+              <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i> Safe for fracture, post-surgery, stroke, and elderly patients</li>
+              <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i> AERB-compliant low-dose digital X-ray with lead protection</li>
+              <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i> Cardiologist &amp; Radiologist signed reports delivered on WhatsApp</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-12 lg:py-16 max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-8 space-y-6">
+            <div>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Complete Portable Devices &amp; Transparent Pricing (₹)</h2>
+              <p class="text-slate-600 text-sm mt-1">Check any devices below to calculate your combined home-visit cost and book in one tap.</p>
+            </div>
+            <div id="portableDevicesGrid" class="grid sm:grid-cols-2 gap-5"></div>
+          </div>
+
+          <aside class="lg:col-span-4 lg:sticky lg:top-20 bg-white rounded-3xl border-2 border-tealbrand-600 p-6 shadow-xl space-y-5">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+              <h3 class="font-extrabold text-lg text-slate-900 flex items-center gap-2">
+                <i data-lucide="calculator" class="w-5 h-5 text-tealbrand-600"></i> Portable Cost Estimator
+              </h3>
+              <button id="btnClearPortable" type="button" class="text-xs font-semibold text-slate-400 hover:text-rose-600">Clear</button>
+            </div>
+            <div id="portableSelectedList" class="space-y-2 text-sm">
+              <p class="text-xs text-slate-500">Select one or more portable devices on the left to build your home diagnostic package.</p>
+            </div>
+            <div class="rounded-2xl bg-tealbrand-50 p-4 space-y-1">
+              <div class="flex items-center justify-between text-xs text-tealbrand-700 font-semibold">
+                <span>Selected Devices / Tests</span>
+                <span id="portableCount">0 items</span>
+              </div>
+              <div class="flex items-center justify-between pt-1">
+                <span class="font-bold text-slate-900">Estimated Total</span>
+                <span id="portableTotal" class="text-2xl font-extrabold text-tealbrand-900">₹0</span>
+              </div>
+              <p class="text-[11px] text-emerald-700 font-medium pt-1">Home technician visit included · Zero hidden charges</p>
+            </div>
+            <button id="btnBookPortableBundle" type="button" class="w-full py-3.5 rounded-xl bg-coral-500 hover:bg-coral-600 text-white font-bold text-sm shadow-md transition">
+              Book Selected Portable Tests at Home
+            </button>
+          </aside>
+        </div>
+      </section>
+    </div>
+
+    <!-- PAGE 7: WHY CHOOSE US, VISION & DHEERAJ AND ANSH HEALTHCARE -->
+    <div id="page-vision" class="page-view">
+      <section class="bg-gradient-to-b from-tealbrand-50 to-warmbg py-12 lg:py-16 border-b border-tealbrand-100">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center space-y-4">
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white border border-tealbrand-200 text-tealbrand-700 text-xs font-bold uppercase">Dheeraj &amp; Ansh Healthcare</span>
+          <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 leading-tight">Why Choose D&amp;A Healthcare — <span class="text-tealbrand-600">And Our Vision for India</span></h1>
+          <p class="text-slate-600 text-base sm:text-lg max-w-3xl mx-auto">Founded by <strong>Dheeraj and Ansh</strong>, D&amp;A Healthcare was born from a simple human truth: no family should ever feel helpless, unsafe, or exhausted waiting in lines just to get trustworthy medical care.</p>
+        </div>
+      </section>
+
+      <section class="py-12 lg:py-16 max-w-6xl mx-auto px-4 sm:px-6 space-y-14">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-6 text-center">The D&amp;A Difference at a Glance</h2>
+          <div class="overflow-x-auto bg-white rounded-3xl border border-slate-200 shadow-sm">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-tealbrand-900 text-white">
+                  <th class="p-4 font-bold">What Matters to Families</th>
+                  <th class="p-4 font-bold text-tealbrand-200">Typical Local Experience</th>
+                  <th class="p-4 font-bold text-emerald-300">D&amp;A Healthcare (Dheeraj &amp; Ansh)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr>
+                  <td class="p-4 font-bold text-slate-900">Doctor Wait Time</td>
+                  <td class="p-4 text-slate-500">2–4 hours in crowded clinic waiting rooms</td>
+                  <td class="p-4 font-semibold text-tealbrand-800 bg-tealbrand-50/40">Guaranteed Zero-Wait Slot (Refund if &gt;15 min delay)</td>
+                </tr>
+                <tr>
+                  <td class="p-4 font-bold text-slate-900">Female Home Physiotherapy</td>
+                  <td class="p-4 text-slate-500">Hard to find; unverified local contacts</td>
+                  <td class="p-4 font-semibold text-tealbrand-800 bg-tealbrand-50/40">Dedicated salaried, police &amp; degree-verified female physios</td>
+                </tr>
+                <tr>
+                  <td class="p-4 font-bold text-slate-900">X-Ray, ECG &amp; Blood Tests</td>
+                  <td class="p-4 text-slate-500">Painful travel for bedridden &amp; senior patients</td>
+                  <td class="p-4 font-semibold text-tealbrand-800 bg-tealbrand-50/40">Full Portable Program (AERB X-Ray, ECG, Holter, NABL Labs) at home</td>
+                </tr>
+                <tr>
+                  <td class="p-4 font-bold text-slate-900">Choosing the Right Doctor</td>
+                  <td class="p-4 text-slate-500">Guesswork, wrong referrals, wasted fees</td>
+                  <td class="p-4 font-semibold text-tealbrand-800 bg-tealbrand-50/40">Free human Care Coordinator triage &amp; Surgery Concierge</td>
+                </tr>
+                <tr>
+                  <td class="p-4 font-bold text-slate-900">Pricing &amp; Billing</td>
+                  <td class="p-4 text-slate-500">Opaque fees &amp; surprise hospital add-ons</td>
+                  <td class="p-4 font-semibold text-tealbrand-800 bg-tealbrand-50/40">100% upfront ₹ pricing + genuine GST bills + pay after visit</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="rounded-3xl bg-white border border-tealbrand-200 p-7 space-y-4 shadow-sm">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-tealbrand-50 text-tealbrand-700 text-xs font-bold uppercase">Current Vision · Today</span>
+            <h3 class="text-2xl font-extrabold text-slate-900">Become the #1 Most Trusted Home &amp; Zero-Wait Care Partner Locally</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Starting in Tier-2 India, we are building deep neighborhood trust—guaranteeing safe female physiotherapy, punctual clinic appointments, bedside portable X-ray/ECG/labs, trained nursing, genuine medicines, and honest surgery guidance for every family.</p>
+          </div>
+          <div class="rounded-3xl bg-tealbrand-900 text-white p-7 space-y-4 shadow-lg">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-emerald-300 text-xs font-bold uppercase">Future Vision · Next 5 Years</span>
+            <h3 class="text-2xl font-extrabold">Build Bharat's Connected Regional Healthcare Ecosystem</h3>
+            <p class="text-sm text-tealbrand-100 leading-relaxed">Expanding across 10+ Tier-2 and Tier-3 cities with ABHA-integrated digital health records, AI-assisted specialist matching, senior family care subscriptions, and seamless hospital-to-home recovery networks—making world-class care accessible regardless of pincode.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- GLOBAL FOUNDERS & VISION FOOTER -->
+  <footer class="bg-slate-950 text-slate-300 pt-14 pb-10 px-4 sm:px-6 border-t border-tealbrand-900">
+    <div class="max-w-7xl mx-auto space-y-10">
+      <div class="rounded-3xl bg-gradient-to-r from-tealbrand-900 via-tealbrand-800 to-slate-900 border border-tealbrand-700/60 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="space-y-2.5 max-w-3xl">
+          <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-emerald-300">
+            <i data-lucide="heart-pulse" class="w-4 h-4"></i> About Our Name &amp; Vision
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white">D&amp;A Healthcare is <span class="text-coral-500">Dheeraj and Ansh Healthcare</span></h2>
+          <p class="text-sm sm:text-base text-tealbrand-100 leading-relaxed">
+            Our vision is to transform everyday healthcare across Bharat so every family—especially women, children, and elderly parents—can access verified home physiotherapy, zero-wait doctors, portable bedside X-rays &amp; ECGs, trained nurses, genuine medicines, and honest surgery guidance with complete dignity, transparency, and zero waiting.
+          </p>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-3 shrink-0">
+          <button type="button" data-page="vision" class="page-link px-5 py-3 rounded-xl bg-white text-tealbrand-900 font-bold text-sm hover:bg-tealbrand-50 transition">Explore Our Full Vision</button>
+          <button type="button" class="btn-trigger-cb px-5 py-3 rounded-xl bg-coral-500 hover:bg-coral-600 text-white font-bold text-sm transition">Talk to Our Care Team</button>
+        </div>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 text-sm border-b border-slate-800 pb-8">
+        <div class="space-y-2">
+          <h4 class="font-bold text-white">D&amp;A Healthcare</h4>
+          <p class="text-xs text-slate-400 leading-relaxed">Dheeraj and Ansh Healthcare — Hospital-grade care delivered at your doorstep and zero-wait partner clinics.</p>
+        </div>
+        <div class="space-y-1.5">
+          <h4 class="font-bold text-white">Departments</h4>
+          <div class="flex flex-col items-start gap-1 text-xs">
+            <button type="button" data-page="doctors" class="page-link hover:text-white transition">Zero-Wait Doctors &amp; General Medicine</button>
+            <button type="button" data-page="physio" class="page-link hover:text-white transition">Female &amp; General Physiotherapy</button>
+            <button type="button" data-page="nursing" class="page-link hover:text-white transition">Trained Home Nursing Care</button>
+          </div>
+        </div>
+        <div class="space-y-1.5">
+          <h4 class="font-bold text-white">Home Diagnostics &amp; Pharmacy</h4>
+          <div class="flex flex-col items-start gap-1 text-xs">
+            <button type="button" data-page="portable" class="page-link hover:text-white transition">Portable X-Ray, ECG &amp; Holter Program</button>
+            <button type="button" data-page="medicines" class="page-link hover:text-white transition">Express Medicine Home Delivery</button>
+            <button type="button" data-page="vision" class="page-link hover:text-white transition">Why Choose D&amp;A &amp; Our Vision</button>
+          </div>
+        </div>
+        <div class="space-y-1.5">
+          <h4 class="font-bold text-white">Standards &amp; Compliance</h4>
+          <p class="text-xs text-slate-400">Aligned with India Telemedicine Guidelines, DPDP Rules (2025), ABDM/ABHA Ready, NABL Labs &amp; AERB-Licensed Imaging Partners.</p>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+        <span>© 2026 D&amp;A Healthcare (Dheeraj and Ansh Healthcare). All rights reserved.</span>
+        <span>Designed for simplicity, trust, and human peace of mind.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING STICKY CALLBACK BUTTON -->
+  <div class="fixed bottom-4 right-4 z-30">
+    <button id="btnFabCallback" type="button" class="inline-flex items-center gap-2 px-4 py-3 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-lg transition">
+      <i data-lucide="phone-incoming" class="w-4 h-4"></i>
+      <span class="hidden sm:inline">Instant 5-Min Callback</span>
+      <span class="sm:hidden">Callback</span>
+    </button>
+  </div>
+
+  <!-- MODAL 1: 30-SECOND SMART BOOKING MODAL -->
+  <div id="bookingModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-tealbrand-100">
+      <div class="sticky top-0 bg-white border-b border-slate-100 px-6 py-4 flex items-center justify-between z-10">
+        <div>
+          <h3 class="font-extrabold text-lg text-slate-900">Book D&amp;A Healthcare</h3>
+          <p class="text-xs text-slate-500">Transparent pricing · Zero waiting · Pay after visit</p>
+        </div>
+        <button id="btnCloseBooking" type="button" class="p-2 rounded-full hover:bg-slate-100 text-slate-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="bookingForm" class="p-6 space-y-5">
+        <div>
+          <label for="bookServiceSelect" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">1. Choose Service</label>
+          <select id="bookServiceSelect" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-tealbrand-600"></select>
+        </div>
+
+        <div id="bookCustomNoteWrap" class="hidden rounded-xl bg-tealbrand-50 border border-tealbrand-200 p-3 text-xs text-tealbrand-900 font-medium">
+          <span class="font-bold">Included Details:</span> <span id="bookCustomNoteText"></span>
+        </div>
+
+        <div id="femaleToggleWrap" class="flex items-center justify-between p-3.5 rounded-xl bg-coral-50 border border-coral-100">
+          <div class="flex items-center gap-2.5">
+            <i data-lucide="shield-check" class="w-5 h-5 text-coral-600 shrink-0"></i>
+            <div>
+              <span class="block text-sm font-bold text-slate-900">Prefer Verified Female Specialist</span>
+              <span class="block text-xs text-slate-600">Recommended for women's &amp; senior home visits</span>
+            </div>
+          </div>
+          <input id="bookFemaleToggle" type="checkbox" checked class="w-5 h-5 accent-tealbrand-600 rounded cursor-pointer" />
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label for="bookDate" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">2. Preferred Date</label>
+            <input id="bookDate" type="date" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-tealbrand-600" />
+          </div>
+          <div>
+            <label for="bookSlot" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Guaranteed On-Time Slot</label>
+            <select id="bookSlot" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-tealbrand-600">
+              <option value="09:30 AM (Zero-Wait)">09:30 AM — Guaranteed On-Time</option>
+              <option value="11:00 AM (Zero-Wait)">11:00 AM — Guaranteed On-Time</option>
+              <option value="02:30 PM (Zero-Wait)">02:30 PM — Guaranteed On-Time</option>
+              <option value="05:00 PM (Zero-Wait)">05:00 PM — Guaranteed On-Time</option>
+              <option value="07:00 PM (Zero-Wait)">07:00 PM — Guaranteed On-Time</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label for="bookName" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">3. Patient Name</label>
+            <input id="bookName" type="text" required placeholder="e.g., Sunita Sharma" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-tealbrand-600" />
+          </div>
+          <div>
+            <label for="bookPhone" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Mobile / WhatsApp Number</label>
+            <input id="bookPhone" type="tel" required placeholder="10-digit mobile number" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-tealbrand-600" />
+          </div>
+        </div>
+
+        <div>
+          <label for="bookAddress" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Home Address / Area (or Clinic Preference)</label>
+          <input id="bookAddress" type="text" required placeholder="House no., Colony, Landmark (e.g., Civil Lines, Jhansi)" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-tealbrand-600" />
+        </div>
+
+        <div class="rounded-2xl bg-tealbrand-50 border border-tealbrand-200 p-4 flex items-center justify-between">
+          <div>
+            <span class="block text-xs text-tealbrand-700 font-semibold">Estimated Transparent Fee</span>
+            <span id="bookFeeDisplay" class="text-xl font-extrabold text-tealbrand-900">₹700</span>
+          </div>
+          <span class="text-xs text-emerald-700 font-bold bg-emerald-100 px-2.5 py-1 rounded-full">Pay via UPI / Cash After Visit</span>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-coral-500 hover:bg-coral-600 text-white font-extrabold text-base shadow-md transition">
+          Confirm Guaranteed Booking
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: 5-MINUTE CALLBACK MODAL -->
+  <div id="callbackModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-tealbrand-100 space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2 text-tealbrand-700 font-extrabold text-lg">
+          <i data-lucide="phone-call" class="w-5 h-5"></i> Free 5-Minute Care Callback
+        </div>
+        <button id="btnCloseCallback" type="button" class="p-1.5 rounded-full hover:bg-slate-100 text-slate-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <p class="text-sm text-slate-600">Leave your number—our local Hindi/English Care Coordinator from Dheeraj &amp; Ansh Healthcare will call you within 5 minutes to guide you.</p>
+      <form id="callbackForm" class="space-y-3">
+        <input id="cbName" type="text" required placeholder="Your Name" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-tealbrand-600" />
+        <input id="cbPhone" type="tel" required placeholder="10-Digit Mobile Number" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-tealbrand-600" />
+        <select id="cbTopic" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-tealbrand-600">
+          <option value="Find Right Doctor">Help me find the right doctor</option>
+          <option value="Female Physiotherapist">Book a Female Physiotherapist</option>
+          <option value="Portable X-Ray / ECG / Labs">Book Portable X-Ray / ECG / Blood Tests</option>
+          <option value="Surgery Guidance">Free Surgery Cost &amp; Surgeon Guidance</option>
+          <option value="Home Nurse / Medicines">Home Nurse or Medicine Delivery</option>
+        </select>
+        <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition">
+          Call Me in 5 Minutes
+        </button>
+      </form>
+      <div id="cbLiveCountdown" class="hidden rounded-2xl bg-emerald-50 border border-emerald-200 p-4 text-center space-y-1">
+        <p class="text-sm font-bold text-emerald-900">Care Coordinator Assigned!</p>
+        <p class="text-xs text-emerald-700">Expect a call within <span id="cbTimer" class="font-extrabold text-emerald-900">05:00</span></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: EXPRESS PRESCRIPTION / MEDICINE ORDER -->
+  <div id="rxModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-tealbrand-100 space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2 text-tealbrand-800 font-extrabold text-lg">
+          <i data-lucide="pill" class="w-5 h-5 text-tealbrand-600"></i> Express Medicine Delivery
+        </div>
+        <button id="btnCloseRx" type="button" class="p-1.5 rounded-full hover:bg-slate-100 text-slate-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <p class="text-xs text-slate-600">Fulfilled by our licensed partner pharmacies with genuine MRP GST bills.</p>
+      <form id="rxForm" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Upload Prescription Photo (Optional)</label>
+          <input id="rxFile" type="file" accept="image/*,.pdf" class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-tealbrand-50 file:text-tealbrand-700 file:font-semibold hover:file:bg-tealbrand-100" />
+        </div>
+        <textarea id="rxNotes" rows="3" required placeholder="Type medicine names or lab tests needed (e.g., Dolo 650, Telma 40, CBC blood test)..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-tealbrand-600"></textarea>
+        <input id="rxPhone" type="tel" required placeholder="Your 10-Digit WhatsApp / Mobile Number" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-tealbrand-600" />
+        <button type="submit" class="w-full py-3 rounded-xl bg-tealbrand-600 hover:bg-tealbrand-700 text-white font-bold text-sm transition">
+          Place Express Medicine Order
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 4: MY BOOKINGS TRACKER -->
+  <div id="myBookingsModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[85vh] overflow-y-auto p-6 shadow-2xl border border-tealbrand-100 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="font-extrabold text-lg text-slate-900 flex items-center gap-2">
+          <i data-lucide="calendar-check" class="w-5 h-5 text-tealbrand-600"></i> My D&amp;A Bookings
+        </h3>
+        <button id="btnCloseMyBookings" type="button" class="p-1.5 rounded-full hover:bg-slate-100 text-slate-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="myBookingsList" class="space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="hidden fixed top-20 right-4 z-50 max-w-sm bg-tealbrand-900 text-white px-5 py-3.5 rounded-2xl shadow-xl border border-tealbrand-700 flex items-start gap-3">
+    <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5"></i>
+    <div>
+      <p id="toastTitle" class="font-bold text-sm">Booking Confirmed</p>
+      <p id="toastMsg" class="text-xs text-tealbrand-100 mt-0.5"></p>
+    </div>
+  </div>
+
+  <script>
+    const SERVICES = [
+      {
+        id: 'physio', page: 'physio',
+        title: 'Female & General Physiotherapy',
+        category: ['home', 'female'],
+        price: 700, priceLabel: '₹700 / session',
+        badge: 'Female Specialist Flagship', icon: 'accessibility',
+        desc: 'Verified BPT/MPT female & male physiotherapists at your home for back pain, knee rehab, stroke recovery, and post-pregnancy care.',
+        highlights: ['Background & police verified', 'Portable TENS / IFT / Ultrasound kit']
+      },
+      {
+        id: 'doctor', page: 'doctors',
+        title: 'Doctor & General Medicine Slots',
+        category: ['clinic'],
+        price: 500, priceLabel: '₹500 / visit',
+        badge: 'Zero-Wait Guaranteed', icon: 'stethoscope',
+        desc: 'Confirmed on-time appointments with General Physicians & specialists. Skip 2–4 hour waiting rooms—arrive on time, walk right in.',
+        highlights: ['Guaranteed 15-min max wait', 'Care team matches right specialist']
+      },
+      {
+        id: 'nurse', page: 'nursing',
+        title: 'Home Nursing Care (Visit / 12-Hr)',
+        category: ['home', 'female'],
+        price: 1200, priceLabel: '₹350 visit · ₹1,200 shift',
+        badge: 'Trained GNM / B.Sc.', icon: 'heart-handshake',
+        desc: 'Compassionate home nurses for IV/injections, post-surgery dressing, catheter care, vitals monitoring, and elderly bedside support.',
+        highlights: ['Female & male nurses available', 'Live family WhatsApp shift logs']
+      },
+      {
+        id: 'lab', page: 'portable',
+        title: 'At-Home Blood & Lab Tests',
+        category: ['home'],
+        price: 1100, priceLabel: 'From ₹350 · Panel ₹1,100',
+        badge: 'NABL Partner Labs', icon: 'test-tube-2',
+        desc: 'Painless doorstep blood & urine sample collection in sterile cold-chain kits with accurate digital reports on WhatsApp.',
+        highlights: ['Morning fasting slots from 6:30 AM', 'Same-day WhatsApp reports']
+      },
+      {
+        id: 'xray', page: 'portable',
+        title: 'Portable X-Ray, ECG & Devices',
+        category: ['home'],
+        price: 1500, priceLabel: 'ECG ₹450 · X-Ray ₹1,500',
+        badge: 'AERB Certified Partner', icon: 'scan-line',
+        desc: 'Digital portable X-ray, 12-lead ECG, Holter monitor, ABPM, sleep study, and oxygen/CPAP setup right at your bedside.',
+        highlights: ['Qualified radiographer visits home', 'Doctor-signed digital reports']
+      },
+      {
+        id: 'medicine', page: 'medicines',
+        title: 'Express Medicine Home Delivery',
+        category: ['home'],
+        price: 850, priceLabel: 'MRP + Fast Delivery',
+        badge: 'Licensed Pharmacies', icon: 'pill',
+        desc: 'Upload your prescription or order monthly chronic-care refills from verified local retail pharmacies straight to your door.',
+        highlights: ['100% genuine GST bills', 'Monthly senior auto-refill reminders']
+      },
+      {
+        id: 'surgery', page: 'vision',
+        title: 'Surgery Coordination & Concierge',
+        category: ['clinic'],
+        price: 0, priceLabel: 'Free Triage & Quotes',
+        badge: 'End-to-End Support', icon: 'hospital',
+        desc: 'Our Care Coordinators match you with the right surgeon, compare transparent hospital packages, and arrange post-op home recovery.',
+        highlights: ['Compare 2–3 trusted hospitals', 'Pre-op tests + post-op home care']
+      }
+    ];
+
+    const DOCTORS_LIST = [
+      { id: 'd1', spec: 'general', role: 'Senior General Physician (MD Medicine)', qual: 'MBBS, MD · 12+ Yrs Exp · NMC Verified', fee: 500, slot: 'Today · 10:15 AM (Zero-Wait)', mode: 'Partner Clinic / Home Visit', focus: 'Fever, diabetes, hypertension, thyroid, seasonal infections, and complete family primary care.' },
+      { id: 'd2', spec: 'ortho', role: 'Orthopedic & Joint Replacement Specialist', qual: 'MBBS, MS Ortho · 10+ Yrs Exp · NMC Verified', fee: 600, slot: 'Today · 11:30 AM (Zero-Wait)', mode: 'Partner Clinic', focus: 'Knee pain, fractures, slip disc, arthritis management, and transparent joint surgery evaluation.' },
+      { id: 'd3', spec: 'gynec', role: 'Female Gynecologist & Obstetrician', qual: 'MBBS, MS OBG · 11+ Yrs Exp · NMC Verified', fee: 600, slot: 'Today · 04:00 PM (Zero-Wait)', mode: 'Partner Clinic / Video', focus: 'Pregnancy care, PCOS, menstrual health, prenatal guidance, and post-delivery care.' },
+      { id: 'd4', spec: 'cardio', role: 'Consultant Cardiologist & ECG Specialist', qual: 'MBBS, MD, DM Cardio · NMC Verified', fee: 700, slot: 'Today · 05:15 PM (Zero-Wait)', mode: 'Partner Clinic', focus: 'Chest discomfort, high BP, palpitations, home 12-lead ECG & Holter report review.' },
+      { id: 'd5', spec: 'peds', role: 'Pediatrician & Child Specialist', qual: 'MBBS, MD Pediatrics · NMC Verified', fee: 500, slot: 'Today · 06:00 PM (Zero-Wait)', mode: 'Partner Clinic / Video', focus: 'Child fever, immunity, vaccinations, nutrition, and gentle zero-wait kid-friendly visits.' },
+      { id: 'd6', spec: 'general', role: 'General Medicine & Senior Home Visit Doctor', qual: 'MBBS, Family Medicine · NMC Verified', fee: 700, slot: 'Today · Within 90 Mins', mode: 'At-Home Doctor Visit', focus: 'Bedside doctor checkup for elderly or immobile patients who cannot travel to a clinic.' }
+    ];
+
+    const PORTABLE_DEVICES = [
+      { id: 'pxray', name: 'Portable Digital X-Ray at Home', price: 1500, unit: '/ film', tag: 'AERB Partner', icon: 'scan-line', details: 'Chest, Knee, Spine, Pelvis, Shoulder, or Limb X-ray done at your bedside with lead-apron safety. Radiologist-signed digital film on WhatsApp in 2–4 hrs.' },
+      { id: 'pecg', name: 'Portable 12-Lead Digital ECG', price: 450, unit: '/ test', tag: '30-Min Report', icon: 'activity', details: 'Hospital-grade 12-lead electrocardiogram performed at home for chest tightness, palpitations, or pre-surgery fitness—reviewed by a cardiologist.' },
+      { id: 'pholter', name: '24-Hr Portable Holter Monitor', price: 2200, unit: '/ 24 hrs', tag: 'Wearable Cardiac', icon: 'heart-pulse', details: 'Compact wearable heart rhythm recorder fitted at home to catch intermittent arrhythmias that a 1-minute ECG can miss.' },
+      { id: 'plab', name: 'NABL Home Blood & Urine Panel', price: 1100, unit: '/ full panel', tag: 'NABL Partner', icon: 'test-tube-2', details: 'Complete Blood Count (CBC), Sugar, HbA1c, Liver, Kidney, Lipid & Thyroid tests collected in sterile cold-chain kits from 6:30 AM.' },
+      { id: 'pabpm', name: '24-Hr Ambulatory BP Monitor (ABPM)', price: 1800, unit: '/ 24 hrs', tag: 'True BP Profile', icon: 'gauge', details: 'Automatic portable cuff worn for 24 hours at home to measure true day & night blood pressure without "white-coat" clinic anxiety.' },
+      { id: 'psleep', name: 'Home Sleep Apnea Study (Portable PSG)', price: 2500, unit: '/ night', tag: 'Overnight Kit', icon: 'moon', details: 'Comfortable portable sleep & oxygen sensor setup in your own bed to diagnose snoring, daytime fatigue, and obstructive sleep apnea.' },
+      { id: 'pvitals', name: 'Bedside Vitals, SpO2 & Nebulization', price: 400, unit: '/ visit', tag: 'Instant Relief', icon: 'wind', details: 'Technician/nurse visit with digital BP, pulse oximeter, blood sugar test, and portable ultrasonic nebulizer therapy for asthma/COPD.' },
+      { id: 'poxy', name: 'Portable Oxygen Concentrator / CPAP', price: 3500, unit: '/ month rental', tag: 'Home Setup', icon: 'shield-plus', details: 'Sanitized 5L medical oxygen concentrator or BiPAP/CPAP machine delivered, installed, and demonstrated at your bedside with 24/7 swap backup.' }
+    ];
+
+    const MATCHER_RULES = {
+      pain: { serviceId: 'physio', title: 'Home Physiotherapy (Verified Female / General Specialist)', desc: 'Our BPT/MPT physiotherapist visits your home with portable TENS/IFT equipment for targeted joint, spine, or knee pain relief.', price: 'Transparent Fee: ₹700 / session', eta: '• Earliest Visit: Today within 60 mins' },
+      fever: { serviceId: 'doctor', title: 'Zero-Wait General Medicine Doctor Appointment', desc: 'Walk straight into your confirmed time slot with a senior General Physician—no standing in crowded clinic queues.', price: 'Transparent Fee: ₹500', eta: '• Next Zero-Wait Slot: Today in 45 mins' },
+      women: { serviceId: 'physio', title: 'Dedicated Female Physiotherapist at Home', desc: '100% background-verified female physiotherapist for post-C-section, maternal, pelvic, or orthopedic recovery in complete privacy.', price: 'Transparent Fee: ₹700 / session', eta: '• Female Specialist Available Today' },
+      senior: { serviceId: 'nurse', title: 'Home Nursing Care + Bedside Diagnostics', desc: 'Trained GNM/B.Sc. nurse for daily vitals, injections, and mobility support—easily paired with home blood tests or portable X-ray.', price: 'Transparent Fee: ₹1,200 / 12-hr shift', eta: '• Caregiver Ready Within 2 Hours' },
+      tests: { serviceId: 'xray', title: 'Portable X-Ray, ECG & NABL Home Lab Collection', desc: 'Skip the hospital trip. Certified radiographers and phlebotomists perform bedside X-rays (₹1,500), 12-lead ECG (₹450), and blood tests at home.', price: 'ECG ₹450 · Lab ~₹1,100 · X-Ray ₹1,500', eta: '• Digital Reports on WhatsApp Same Day' },
+      surgery: { serviceId: 'surgery', title: 'Free Surgery Concierge & Right-Surgeon Match', desc: 'Speak with a D&A Care Coordinator to identify the right specialist, compare transparent hospital quotes, and plan post-op home care.', price: 'Coordinator Guidance: ₹0 (Free)', eta: '• Coordinator Calls Within 5 Minutes' }
+    };
+
+    const SURGERY_INFO = {
+      ortho: { title: 'Knee / Orthopedic Surgery Support', desc: 'We match you with experienced orthopedic surgeons, compare 2–3 transparent hospital quotes, arrange home pre-op blood & X-ray tests, and assign a verified physiotherapist for post-discharge walking rehab.' },
+      cataract: { title: 'Cataract & Eye Surgery Support', desc: 'Compare transparent lens package options (monofocal/multifocal) across trusted eye centers, book zero-wait pre-op checkups, and get doorstep post-op eye-drop delivery.' },
+      laparo: { title: 'Gallbladder, Appendix & Hernia Surgery', desc: 'Connect with specialist laparoscopic surgeons for minimal-recovery procedures, with full admission paperwork help and home nursing dressing visits after discharge.' },
+      maternity: { title: 'Maternity & C-Section Care Journey', desc: 'Zero-wait gynecologist visits, transparent delivery hospital packages, home blood tests, and dedicated female physiotherapist + nurse support for new mothers.' }
+    };
+
+    const TRANSLATIONS = {
+      en: {
+        top_live: 'Care Coordinators Online (8 AM – 9 PM)',
+        top_guarantee: 'Zero-Wait Guarantee: Wait >15 mins? Booking fee refunded.',
+        brand_tag: 'Dheeraj & Ansh Healthcare',
+        nav_home: 'Home', nav_doctors: 'Doctors', nav_physio: 'Physiotherapy', nav_nursing: 'Nursing', nav_medicines: 'Medicines', nav_portable: 'Portable Care', nav_vision: 'Why Us',
+        nav_bookings: 'Bookings', nav_callback: '5-Min Call', nav_book: 'Book Care',
+        hero_badge: '100% Background-Verified Female Physios, Nurses & Partner Clinics',
+        hero_title: 'Skip the hospital queue.<br /><span class="text-tealbrand-600">Trusted care comes home.</span>',
+        hero_sub: 'Book verified <strong>female physiotherapists</strong>, zero-wait <strong>General Medicine &amp; specialist slots</strong>, at-home <strong>portable X-ray, ECG &amp; blood tests</strong>, trained <strong>nurses</strong>, medicines, and guided <strong>surgery support</strong>—all in 30 seconds.',
+        quick_prompt: 'Quick Start — Open a Dedicated Department',
+        quick_tap: 'Tap to explore or book',
+        q_physio: 'Female Physio', q_doctor: 'Doctors', q_xray: 'X-Ray & ECG',
+        hero_cta_book: 'Book Now in 30 Seconds', hero_cta_match: 'Help Me Find the Right Doctor',
+        trust_1: 'Pay After Visit / UPI', trust_2: 'NABL & AERB Certified Partners', trust_3: 'Zero Hidden Charges',
+        float_title: 'Next Zero-Wait Slot Available',
+        sec_srv_kicker: 'ALL-IN-ONE HEALTHCARE', sec_srv_title: '7 Essential Services, Dedicated Pages & Teams', sec_srv_sub: 'Explore any department in detail or book directly with transparent upfront ₹ pricing.',
+        rx_title: 'Have a Doctor\'s Prescription? Order Medicines or Portable Tests in 1 Tap',
+        rx_sub: 'Upload a photo of your prescription or type your medicine names—delivered straight from licensed local pharmacies.',
+        match_title: 'Not sure which doctor or service you need?',
+        match_sub: 'Answer 2 simple questions. We\'ll match you to the right specialist, transparent price, and fastest care option—zero guesswork.'
+      },
+      hi: {
+        top_live: 'केयर कोऑर्डिनेटर ऑनलाइन (सुबह 8 – रात 9)',
+        top_guarantee: 'ज़ीरो-वेट गारंटी: 15 मिनट से ज़्यादा इंतज़ार? बुकिंग फीस वापस।',
+        brand_tag: 'धीरज और अंश हेल्थकेयर',
+        nav_home: 'होम', nav_doctors: 'डॉक्टर', nav_physio: 'फिजियोथेरेपी', nav_nursing: 'नर्सिंग', nav_medicines: 'दवाइयां', nav_portable: 'पोर्टेबल एक्स-रे / लैब', nav_vision: 'हमारा विज़न',
+        nav_bookings: 'बुकिंग', nav_callback: '5-मिनट कॉल', nav_book: 'बुक करें',
+        hero_badge: '100% वेरिफाइड महिला फिजियोथेरेपिस्ट, नर्स और पार्टनर क्लिनिक',
+        hero_title: 'अस्पताल की लाइन से बचें।<br /><span class="text-tealbrand-600">भरोसेमंद देखभाल अब घर पर।</span>',
+        hero_sub: 'वेरिफाइड <strong>महिला फिजियोथेरेपिस्ट</strong>, बिना लाइन <strong>जनरल मेडिसिन व डॉक्टर अपॉइंटमेंट</strong>, घर पर <strong>पोर्टेबल एक्स-रे, ECG व ब्लड टेस्ट</strong>, <strong>नर्स</strong>, दवाइयां और <strong>सर्जरी सहायता</strong>—सिर्फ 30 सेकंड में बुक करें।',
+        quick_prompt: 'तुरंत शुरू करें — विभाग चुनें',
+        quick_tap: 'देखने या बुक करने के लिए टैप करें',
+        q_physio: 'महिला फिजियो', q_doctor: 'डॉक्टर', q_xray: 'एक्स-रे / ECG',
+        hero_cta_book: '30 सेकंड में बुक करें', hero_cta_match: 'सही डॉक्टर चुनने में मदद लें',
+        trust_1: 'विजिट के बाद भुगतान / UPI', trust_2: 'NABL और AERB सर्टिफाइड पार्टनर', trust_3: 'कोई छिपा हुआ चार्ज नहीं',
+        float_title: 'अगला ज़ीरो-वेट स्लॉट उपलब्ध',
+        sec_srv_kicker: 'संपूर्ण स्वास्थ्य सेवा', sec_srv_title: '7 ज़रूरी सेवाएं, अलग विभाग और विशेषज्ञ टीम', sec_srv_sub: 'किसी भी सेवा की पूरी जानकारी देखें या पारदर्शी ₹ कीमत पर तुरंत बुक करें।',
+        rx_title: 'डॉक्टर का पर्चा है? 1 टैप में दवाइयां या टेस्ट मंगाएं',
+        rx_sub: 'पर्चे की फोटो अपलोड करें या दवाइयों का नाम लिखें—लाइसेंस प्राप्त फार्मेसी से सीधी होम डिलीवरी।',
+        match_title: 'समझ नहीं आ रहा कौन से डॉक्टर को दिखाएं?',
+        match_sub: 'बस 2 आसान सवालों के जवाब दें। हम आपको सही डॉक्टर, पारदर्शी फीस और सबसे तेज़ विकल्प बताएंगे।'
+      }
+    };
+
+    let currentPage = 'home';
+    let currentLang = 'en';
+    let currentFilter = 'all';
+    let currentDocSpec = 'all';
+    let selectedSymptom = 'pain';
+    let selectedPref = 'home';
+    let selectedPortableIds = new Set(['pxray', 'pecg']);
+    let bookings = [];
+    let cbInterval = null;
+    let customBookingFeeOverride = null;
+    let customBookingNote = '';
+
+    function loadBookings() {
+      try { const raw = localStorage.getItem('da_healthcare_bookings'); if (raw) bookings = JSON.parse(raw); } catch (e) { bookings = []; }
+      updateBookingBadges();
+    }
+    function saveBookings() {
+      try { localStorage.setItem('da_healthcare_bookings', JSON.stringify(bookings)); } catch (e) {}
+      updateBookingBadges();
+    }
+    function updateBookingBadges() {
+      const n = String(bookings.length);
+      document.getElementById('navBookingCount').textContent = n;
+      document.getElementById('mobileBookingCount').textContent = n;
+    }
+
+    function navigateTo(page) {
+      const target = document.getElementById('page-' + page);
+      if (!target) return;
+      currentPage = page;
+      document.querySelectorAll('.page-view').forEach(v => v.classList.remove('active'));
+      target.classList.add('active');
+      document.querySelectorAll('.nav-pill').forEach(btn => {
+        btn.classList.toggle('active-nav', btn.dataset.page === page);
+      });
+      document.getElementById('mobileMenu').classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      lucide.createIcons();
+    }
+
+    function renderServices() {
+      const grid = document.getElementById('servicesGrid');
+      const filtered = SERVICES.filter(s => currentFilter === 'all' || s.category.includes(currentFilter));
+      grid.innerHTML = filtered.map(s => `
+        <article class="soft-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-4">
+              <div class="w-11 h-11 rounded-xl bg-tealbrand-50 text-tealbrand-600 flex items-center justify-center">
+                <i data-lucide="${s.icon}" class="w-6 h-6"></i>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${s.category.includes('female') ? 'bg-coral-50 text-coral-700' : 'bg-tealbrand-50 text-tealbrand-700'}">
+                ${s.badge}
+              </span>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900">${s.title}</h3>
+            <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">${s.desc}</p>
+            <ul class="mt-4 space-y-1.5">
+              ${s.highlights.map(h => `<li class="flex items-center gap-2 text-xs text-slate-700 font-medium"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600 shrink-0"></i> ${h}</li>`).join('')}
+            </ul>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+            <div>
+              <span class="block text-[11px] text-slate-400 font-medium">Transparent Price</span>
+              <span class="text-sm font-extrabold text-tealbrand-800">${s.priceLabel}</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-goto="${s.page}" class="btn-card-explore px-3 py-2 rounded-xl bg-tealbrand-50 hover:bg-tealbrand-100 text-tealbrand-800 text-xs font-bold transition">Details</button>
+              <button type="button" data-book-id="${s.id}" class="btn-card-book px-3.5 py-2 rounded-xl bg-tealbrand-600 hover:bg-tealbrand-700 text-white text-xs font-bold transition">Book</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+      lucide.createIcons();
+      grid.querySelectorAll('.btn-card-book').forEach(btn => btn.addEventListener('click', () => openBookingModal(btn.dataset.bookId)));
+      grid.querySelectorAll('.btn-card-explore').forEach(btn => btn.addEventListener('click', () => navigateTo(btn.dataset.goto)));
+    }
+
+    function renderDoctors() {
+      const grid = document.getElementById('doctorsGrid');
+      const list = DOCTORS_LIST.filter(d => currentDocSpec === 'all' || d.spec === currentDocSpec);
+      grid.innerHTML = list.map(d => `
+        <article class="soft-card rounded-2xl p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-full bg-tealbrand-50 text-tealbrand-700 text-[11px] font-bold">${d.mode}</span>
+              <span class="text-xs font-bold text-emerald-700">${d.slot}</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900">${d.role}</h3>
+            <p class="text-xs font-semibold text-tealbrand-700">${d.qual}</p>
+            <p class="text-sm text-slate-600 leading-relaxed">${d.focus}</p>
+          </div>
+          <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+            <div>
+              <span class="block text-[11px] text-slate-400">Consultation Fee</span>
+              <span class="text-lg font-extrabold text-tealbrand-900">₹${d.fee}</span>
+            </div>
+            <button type="button" data-doc-role="${d.role}" data-doc-fee="${d.fee}" class="btn-book-doc px-4 py-2.5 rounded-xl bg-coral-500 hover:bg-coral-600 text-white text-xs font-bold transition">Book Zero-Wait Slot</button>
+          </div>
+        </article>
+      `).join('');
+      grid.querySelectorAll('.btn-book-doc').forEach(btn => {
+        btn.addEventListener('click', () => {
+          openBookingModal('doctor', btn.dataset.docRole.includes('Female'), Number(btn.dataset.docFee), btn.dataset.docRole);
+        });
+      });
+    }
+
+    function renderPortableDevices() {
+      const grid = document.getElementById('portableDevicesGrid');
+      grid.innerHTML = PORTABLE_DEVICES.map(dev => {
+        const checked = selectedPortableIds.has(dev.id);
+        return `
+          <label class="soft-card rounded-2xl p-5 cursor-pointer flex flex-col justify-between gap-3 ${checked ? 'ring-2 ring-tealbrand-600 bg-tealbrand-50/30' : ''}">
+            <div class="space-y-2.5">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <input type="checkbox" data-dev-id="${dev.id}" ${checked ? 'checked' : ''} class="portable-check w-5 h-5 accent-tealbrand-600 rounded cursor-pointer" />
+                  <div class="w-9 h-9 rounded-xl bg-tealbrand-50 text-tealbrand-600 flex items-center justify-center shrink-0">
+                    <i data-lucide="${dev.icon}" class="w-5 h-5"></i>
+                  </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-tealbrand-50 text-tealbrand-700 text-[11px] font-bold">${dev.tag}</span>
+              </div>
+              <h3 class="font-extrabold text-slate-900 text-base">${dev.name}</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">${dev.details}</p>
+            </div>
+            <div class="pt-3 border-t border-slate-100 flex items-baseline justify-between">
+              <span class="text-lg font-extrabold text-tealbrand-900">₹${dev.price.toLocaleString('en-IN')} <span class="text-xs font-medium text-slate-500">${dev.unit}</span></span>
+              <span class="text-xs font-bold ${checked ? 'text-tealbrand-700' : 'text-slate-400'}">${checked ? '✓ Added to Estimator' : '+ Select'}</span>
+            </div>
+          </label>
+        `;
+      }).join('');
+      lucide.createIcons();
+      grid.querySelectorAll('.portable-check').forEach(chk => {
+        chk.addEventListener('change', () => {
+          if (chk.checked) selectedPortableIds.add(chk.dataset.devId);
+          else selectedPortableIds.delete(chk.dataset.devId);
+          renderPortableDevices();
+          updatePortableEstimator();
+        });
+      });
+    }
+
+    function updatePortableEstimator() {
+      const listEl = document.getElementById('portableSelectedList');
+      const items = PORTABLE_DEVICES.filter(d => selectedPortableIds.has(d.id));
+      const total = items.reduce((sum, d) => sum + d.price, 0);
+      document.getElementById('portableCount').textContent = `${items.length} item${items.length === 1 ? '' : 's'}`;
+      document.getElementById('portableTotal').textContent = `₹${total.toLocaleString('en-IN')}`;
+      if (items.length === 0) {
+        listEl.innerHTML = '<p class="text-xs text-slate-500">Select one or more portable devices on the left to build your home diagnostic package.</p>';
+      } else {
+        listEl.innerHTML = items.map(i => `
+          <div class="flex items-center justify-between text-xs py-1 border-b border-slate-100">
+            <span class="font-semibold text-slate-800">${i.name}</span>
+            <span class="font-bold text-tealbrand-800">₹${i.price.toLocaleString('en-IN')}</span>
+          </div>
+        `).join('');
+      }
+    }
+
+    function updateMatcher() {
+      const rule = MATCHER_RULES[selectedSymptom];
+      let title = rule.title;
+      if (selectedPref === 'female_only') title = 'Female Specialist · ' + rule.title;
+      else if (selectedPref === 'clinic' && selectedSymptom !== 'surgery') title = 'Zero-Wait Clinic · ' + rule.title;
+      document.getElementById('matchRecTitle').textContent = title;
+      document.getElementById('matchRecDesc').textContent = rule.desc;
+      document.getElementById('matchRecPrice').textContent = rule.price;
+      document.getElementById('matchRecEta').textContent = rule.eta;
+
+      document.querySelectorAll('.symptom-btn').forEach(b => {
+        const active = b.dataset.symptom === selectedSymptom;
+        b.classList.toggle('border-tealbrand-600', active);
+        b.classList.toggle('bg-tealbrand-50', active);
+        b.classList.toggle('border-slate-200', !active);
+      });
+      document.querySelectorAll('.pref-btn').forEach(b => {
+        const active = b.dataset.pref === selectedPref;
+        b.classList.toggle('border-tealbrand-600', active);
+        b.classList.toggle('bg-tealbrand-50', active);
+        b.classList.toggle('text-tealbrand-900', active);
+        b.classList.toggle('border-slate-200', !active);
+        b.classList.toggle('text-slate-700', !active);
+      });
+    }
+
+    function populateServiceSelect() {
+      const sel = document.getElementById('bookServiceSelect');
+      sel.innerHTML = SERVICES.map(s => `<option value="${s.id}">${s.title} — ${s.priceLabel}</option>`).join('');
+    }
+    function updateBookingFee() {
+      const sel = document.getElementById('bookServiceSelect').value;
+      const srv = SERVICES.find(s => s.id === sel) || SERVICES[0];
+      const fee = customBookingFeeOverride !== null ? customBookingFeeOverride : srv.price;
+      document.getElementById('bookFeeDisplay').textContent = fee > 0 ? `₹${fee.toLocaleString('en-IN')}` : '₹0 (Free Consultation)';
+      const showFemale = srv.id === 'physio' || srv.id === 'nurse' || srv.id === 'doctor';
+      document.getElementById('femaleToggleWrap').classList.toggle('hidden', !showFemale);
+    }
+    function openBookingModal(serviceId = 'physio', forceFemale = false, feeOverride = null, note = '') {
+      customBookingFeeOverride = feeOverride;
+      customBookingNote = note;
+      document.getElementById('bookServiceSelect').value = serviceId;
+      if (forceFemale) document.getElementById('bookFemaleToggle').checked = true;
+      const noteWrap = document.getElementById('bookCustomNoteWrap');
+      if (note) {
+        document.getElementById('bookCustomNoteText').textContent = note;
+        noteWrap.classList.remove('hidden');
+      } else {
+        noteWrap.classList.add('hidden');
+      }
+      updateBookingFee();
+      const today = new Date().toISOString().split('T')[0];
+      const dateInput = document.getElementById('bookDate');
+      dateInput.min = today;
+      if (!dateInput.value) dateInput.value = today;
+      document.getElementById('bookingModal').classList.remove('hidden');
+    }
+    function closeBookingModal() { document.getElementById('bookingModal').classList.add('hidden'); }
+
+    function openMyBookings() {
+      const list = document.getElementById('myBookingsList');
+      if (bookings.length === 0) {
+        list.innerHTML = `
+          <div class="text-center py-8 space-y-3">
+            <div class="w-12 h-12 rounded-full bg-tealbrand-50 text-tealbrand-600 flex items-center justify-center mx-auto"><i data-lucide="calendar" class="w-6 h-6"></i></div>
+            <p class="text-sm font-semibold text-slate-700">No bookings yet.</p>
+            <p class="text-xs text-slate-500">Book a physiotherapist, doctor slot, portable X-ray/ECG, nurse, or medicine delivery in 30 seconds.</p>
+            <button type="button" id="btnEmptyBookNow" class="px-4 py-2 rounded-xl bg-tealbrand-600 text-white text-xs font-bold">Book Your First Visit</button>
+          </div>
+        `;
+        lucide.createIcons();
+        document.getElementById('btnEmptyBookNow').addEventListener('click', () => {
+          document.getElementById('myBookingsModal').classList.add('hidden');
+          openBookingModal('physio', true);
+        });
+      } else {
+        list.innerHTML = bookings.map(b => `
+          <div class="rounded-2xl border border-slate-200 p-4 space-y-2 bg-warmbg">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="text-[11px] font-bold text-tealbrand-700 uppercase tracking-wider">${b.id}</span>
+                <h4 class="font-bold text-slate-900 text-sm">${b.serviceTitle}</h4>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">Confirmed</span>
+            </div>
+            ${b.note ? `<p class="text-xs text-tealbrand-800 font-medium">${b.note}</p>` : ''}
+            <p class="text-xs text-slate-600">${b.date} · ${b.slot}${b.female ? ' · <strong>Female Specialist</strong>' : ''}</p>
+            <p class="text-xs text-slate-500">Patient: ${b.name} (${b.phone}) — ${b.address}</p>
+            <div class="flex items-center justify-between pt-2 border-t border-slate-200/70">
+              <span class="text-xs font-extrabold text-tealbrand-900">${b.fee}</span>
+              <button type="button" data-cancel-id="${b.id}" class="btn-cancel-booking text-xs font-semibold text-rose-600 hover:text-rose-800">Cancel</button>
+            </div>
+          </div>
+        `).join('');
+        list.querySelectorAll('.btn-cancel-booking').forEach(btn => {
+          btn.addEventListener('click', () => {
+            bookings = bookings.filter(x => x.id !== btn.dataset.cancelId);
+            saveBookings();
+            openMyBookings();
+            showToast('Booking Cancelled', 'Your slot has been released with zero cancellation fee.');
+          });
+        });
+      }
+      document.getElementById('myBookingsModal').classList.remove('hidden');
+    }
+
+    let toastTimer = null;
+    function showToast(title, msg) {
+      document.getElementById('toastTitle').textContent = title;
+      document.getElementById('toastMsg').textContent = msg;
+      const t = document.getElementById('toast');
+      t.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add('hidden'), 4800);
+    }
+    function applyLanguage(lang) {
+      currentLang = lang;
+      const dict = TRANSLATIONS[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+      document.getElementById('langToggleLabel').textContent = lang === 'en' ? 'हिंदी' : 'English';
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      populateServiceSelect();
+      renderServices();
+      renderDoctors();
+      renderPortableDevices();
+      updatePortableEstimator();
+      updateMatcher();
+      loadBookings();
+      lucide.createIcons();
+
+      document.querySelectorAll('.page-link').forEach(el => {
+        el.addEventListener('click', () => navigateTo(el.dataset.page));
+      });
+
+      document.getElementById('btnSeniorMode').addEventListener('click', function () {
+        const on = document.body.classList.toggle('senior-mode');
+        this.setAttribute('aria-pressed', String(on));
+        document.getElementById('seniorModeLabel').textContent = on ? 'Normal Text' : 'Large Text';
+        showToast(on ? 'Senior-Friendly Mode On' : 'Standard Text Restored', on ? 'Text size and tap targets enlarged for easy reading.' : 'Returned to standard text size.');
+      });
+      document.getElementById('btnLangToggle').addEventListener('click', () => applyLanguage(currentLang === 'en' ? 'hi' : 'en'));
+      document.getElementById('btnMobileMenu').addEventListener('click', () => document.getElementById('mobileMenu').classList.toggle('hidden'));
+
+      document.querySelectorAll('.srv-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentFilter = btn.dataset.filter;
+          document.querySelectorAll('.srv-filter-btn').forEach(b => {
+            const active = b.dataset.filter === currentFilter;
+            b.className = active
+              ? 'srv-filter-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-tealbrand-600 text-white transition'
+              : 'srv-filter-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-tealbrand-50 transition';
+          });
+          renderServices();
+        });
+      });
+
+      document.querySelectorAll('.doc-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentDocSpec = btn.dataset.spec;
+          document.querySelectorAll('.doc-filter-btn').forEach(b => {
+            const active = b.dataset.spec === currentDocSpec;
+            b.className = active
+              ? 'doc-filter-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-tealbrand-600 text-white'
+              : 'doc-filter-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-tealbrand-50';
+          });
+          renderDoctors();
+        });
+      });
+
+      document.getElementById('btnClearPortable').addEventListener('click', () => {
+        selectedPortableIds.clear();
+        renderPortableDevices();
+        updatePortableEstimator();
+      });
+      document.getElementById('btnBookPortableBundle').addEventListener('click', () => {
+        const items = PORTABLE_DEVICES.filter(d => selectedPortableIds.has(d.id));
+        if (items.length === 0) {
+          showToast('Select a Device First', 'Check at least one portable diagnostic test to book.');
+          return;
+        }
+        const total = items.reduce((s, d) => s + d.price, 0);
+        const note = items.map(i => i.name).join(', ');
+        openBookingModal('xray', false, total, note);
+      });
+
+      document.querySelectorAll('.med-kit-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const box = document.getElementById('medPageNotes');
+          box.value = box.value ? box.value + '\n+ ' + btn.dataset.kit : btn.dataset.kit;
+          box.focus();
+        });
+      });
+      document.getElementById('medPageForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const refill = document.getElementById('medAutoRefill').checked;
+        bookings.unshift({
+          id: 'RX-' + Math.floor(100000 + Math.random() * 900000),
+          serviceTitle: 'Express Medicine Home Delivery',
+          note: document.getElementById('medPageNotes').value.trim().slice(0, 90) + (refill ? ' [Monthly Auto-Refill ON]' : ''),
+          date: new Date().toISOString().split('T')[0],
+          slot: 'Express Doorstep (60 mins)',
+          female: false,
+          name: 'Medicine Order',
+          phone: document.getElementById('medPagePhone').value.trim(),
+          address: document.getElementById('medPageAddr').value.trim(),
+          fee: 'Genuine MRP Bill on Delivery'
+        });
+        saveBookings();
+        e.target.reset();
+        showToast('Medicine Order Confirmed', 'Our licensed pharmacy partner is packing your order for express doorstep delivery.');
+      });
+
+      document.querySelectorAll('.quick-intent-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.quickService;
+          openBookingModal(id, id === 'physio');
+        });
+      });
+      document.getElementById('btnHeaderBook').addEventListener('click', () => openBookingModal('physio', true));
+      document.getElementById('btnHeroBook').addEventListener('click', () => openBookingModal('physio', true));
+      document.getElementById('btnFloatBook').addEventListener('click', () => openBookingModal('doctor', false));
+      document.getElementById('btnCloseBooking').addEventListener('click', closeBookingModal);
+      document.getElementById('bookServiceSelect').addEventListener('change', () => {
+        customBookingFeeOverride = null;
+        customBookingNote = '';
+        document.getElementById('bookCustomNoteWrap').classList.add('hidden');
+        updateBookingFee();
+      });
+
+      document.getElementById('bookingForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const srvId = document.getElementById('bookServiceSelect').value;
+        const srv = SERVICES.find(s => s.id === srvId) || SERVICES[0];
+        const feeVal = customBookingFeeOverride !== null ? customBookingFeeOverride : srv.price;
+        const newBooking = {
+          id: 'DA-' + Math.floor(100000 + Math.random() * 900000),
+          serviceTitle: srv.title,
+          note: customBookingNote,
+          date: document.getElementById('bookDate').value,
+          slot: document.getElementById('bookSlot').value,
+          female: !document.getElementById('femaleToggleWrap').classList.contains('hidden') && document.getElementById('bookFemaleToggle').checked,
+          name: document.getElementById('bookName').value.trim(),
+          phone: document.getElementById('bookPhone').value.trim(),
+          address: document.getElementById('bookAddress').value.trim(),
+          fee: feeVal > 0 ? `₹${feeVal.toLocaleString('en-IN')}` : 'Free Consultation'
+        };
+        bookings.unshift(newBooking);
+        saveBookings();
+        closeBookingModal();
+        e.target.reset();
+        showToast(`Confirmed (${newBooking.id})`, `${newBooking.serviceTitle} booked for ${newBooking.date} · ${newBooking.slot}.`);
+      });
+
+      document.querySelectorAll('.symptom-btn').forEach(btn => btn.addEventListener('click', () => { selectedSymptom = btn.dataset.symptom; updateMatcher(); }));
+      document.querySelectorAll('.pref-btn').forEach(btn => btn.addEventListener('click', () => { selectedPref = btn.dataset.pref; updateMatcher(); }));
+      document.getElementById('btnBookMatched').addEventListener('click', () => openBookingModal(MATCHER_RULES[selectedSymptom].serviceId, selectedPref === 'female_only'));
+      document.getElementById('btnCallMatched').addEventListener('click', () => document.getElementById('callbackModal').classList.remove('hidden'));
+
+      document.querySelectorAll('.surg-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          const key = tab.dataset.surg;
+          document.querySelectorAll('.surg-tab').forEach(t => {
+            const active = t.dataset.surg === key;
+            t.className = active
+              ? 'surg-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-tealbrand-600 text-white transition'
+              : 'surg-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-tealbrand-50 transition';
+          });
+          document.getElementById('surgTitle').textContent = SURGERY_INFO[key].title;
+          document.getElementById('surgDesc').textContent = SURGERY_INFO[key].desc;
+        });
+      });
+      document.getElementById('btnBookSurgery').addEventListener('click', () => openBookingModal('surgery', false));
+
+      const openCb = () => {
+        document.getElementById('cbLiveCountdown').classList.add('hidden');
+        document.getElementById('callbackModal').classList.remove('hidden');
+      };
+      document.getElementById('btnHeaderCallback').addEventListener('click', openCb);
+      document.getElementById('btnFabCallback').addEventListener('click', openCb);
+      document.querySelectorAll('.btn-trigger-cb').forEach(b => b.addEventListener('click', openCb));
+      document.getElementById('btnCloseCallback').addEventListener('click', () => document.getElementById('callbackModal').classList.add('hidden'));
+      document.getElementById('callbackForm').addEventListener('submit', e => {
+        e.preventDefault();
+        document.getElementById('cbLiveCountdown').classList.remove('hidden');
+        let secs = 300;
+        clearInterval(cbInterval);
+        const timerEl = document.getElementById('cbTimer');
+        cbInterval = setInterval(() => {
+          secs = Math.max(0, secs - 1);
+          timerEl.textContent = `${String(Math.floor(secs / 60)).padStart(2, '0')}:${String(secs % 60).padStart(2, '0')}`;
+          if (secs === 0) clearInterval(cbInterval);
+        }, 1000);
+        showToast('5-Min Callback Scheduled', `Our Care Coordinator will call ${document.getElementById('cbPhone').value.trim()} shortly.`);
+      });
+
+      document.getElementById('btnOpenRxModal').addEventListener('click', () => document.getElementById('rxModal').classList.remove('hidden'));
+      document.getElementById('btnCloseRx').addEventListener('click', () => document.getElementById('rxModal').classList.add('hidden'));
+      document.getElementById('rxForm').addEventListener('submit', e => {
+        e.preventDefault();
+        bookings.unshift({
+          id: 'RX-' + Math.floor(100000 + Math.random() * 900000),
+          serviceTitle: 'Express Medicine Delivery',
+          note: document.getElementById('rxNotes').value.trim().slice(0, 80),
+          date: new Date().toISOString().split('T')[0],
+          slot: 'Express Doorstep (60 mins)',
+          female: false,
+          name: 'Prescription Order',
+          phone: document.getElementById('rxPhone').value.trim(),
+          address: 'Confirmed via WhatsApp',
+          fee: 'MRP Bill on Delivery'
+        });
+        saveBookings();
+        document.getElementById('rxModal').classList.add('hidden');
+        e.target.reset();
+        showToast('Medicine Order Received', 'Licensed partner pharmacy is preparing your order and will confirm MRP on WhatsApp.');
+      });
+
+      document.getElementById('btnOpenMyBookings').addEventListener('click', openMyBookings);
+      document.getElementById('btnMobileBookings').addEventListener('click', () => {
+        document.getElementById('mobileMenu').classList.add('hidden');
+        openMyBookings();
+      });
+      document.getElementById('btnCloseMyBookings').addEventListener('click', () => document.getElementById('myBookingsModal').classList.add('hidden'));
+    });
+  </script>
+</body>
+</html>
